@@ -1,0 +1,1204 @@
+﻿<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIDDTH — Carte 2 Finale · Samy Mohamed Ambes</title>
+<style>
+:root {
+  --bg:#07080d;--surface:#0d0f18;--border:rgba(255,255,255,0.06);
+  --gold:#e8b84b;--gold-dim:rgba(232,184,75,0.18);
+  --text:#e8e4dc;--text-dim:rgba(232,228,220,0.45);
+  --ppm:#e05c2a;--lmx:#2ab8e0;--psy:#a855f7;
+  --rwd:#22c55e;--eng:#f59e0b;--gap:#f43f5e;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);}
+
+/* grain */
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:0.3;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");}
+
+/* typography — system fonts only */
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;}
+.serif{font-family:Georgia,'Times New Roman',Times,serif;}
+.mono{font-family:'SFMono-Regular',Consolas,'Liberation Mono',Menlo,monospace;}
+
+/* HEADER */
+#hdr{position:fixed;top:0;left:0;right:0;height:64px;
+  background:rgba(7,8,13,0.94);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;z-index:500;}
+.h-left{display:flex;flex-direction:column;gap:3px;}
+.h-eye{font-family:'SFMono-Regular',Consolas,monospace;font-size:8px;letter-spacing:.22em;
+  color:var(--gold);text-transform:uppercase;display:flex;align-items:center;gap:8px;}
+.h-eye::before{content:'';width:18px;height:1px;background:var(--gold);}
+.h-tit{font-family:Georgia,serif;font-size:17px;font-weight:700;color:var(--text);letter-spacing:.02em;}
+.h-right{display:flex;align-items:center;gap:10px;}
+.chip{display:flex;flex-direction:column;align-items:center;padding:5px 12px;
+  border:1px solid var(--border);background:rgba(255,255,255,0.03);}
+.chip .val{font-family:Georgia,serif;font-size:15px;font-weight:700;color:var(--gold);line-height:1;}
+.chip .lbl{font-family:'SFMono-Regular',Consolas,monospace;font-size:6px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--text-dim);margin-top:2px;}
+.chip .val.name{font-family:-apple-system,sans-serif;font-size:11px;font-weight:400;
+  color:var(--gold);letter-spacing:.03em;}
+.h-btns{display:flex;gap:7px;margin-left:14px;}
+.modes{display:flex;gap:6px;margin-left:14px;padding:3px;border:1px solid var(--border);background:rgba(255,255,255,.025);backdrop-filter:blur(14px);}
+.mode-btn{font-family:'SFMono-Regular',Consolas,monospace;font-size:7.6px;letter-spacing:.11em;text-transform:uppercase;padding:8px 10px;cursor:pointer;border:1px solid transparent;color:var(--text-dim);background:transparent;transition:color .22s ease,border-color .22s ease,background .22s ease,box-shadow .22s ease;white-space:nowrap;}
+.mode-btn:hover{color:var(--text);border-color:rgba(255,255,255,.12);}
+.mode-btn.active{color:var(--gold);border-color:rgba(232,184,75,.45);background:rgba(232,184,75,.06);box-shadow:0 0 18px rgba(232,184,75,.08) inset;}
+.btn{font-family:'SFMono-Regular',Consolas,monospace;font-size:8.4px;letter-spacing:.13em;
+  text-transform:uppercase;padding:7px 14px;cursor:pointer;border:1px solid;
+  transition:all .17s;background:transparent;}
+.btn-g{border-color:var(--border);color:var(--text-dim);}
+.btn-g:hover{border-color:rgba(255,255,255,.22);color:var(--text);}
+.btn-gold{border-color:var(--gold);color:var(--gold);}
+.btn-gold:hover{background:var(--gold);color:var(--bg);}
+
+/* FOOTER */
+#ftr{position:fixed;bottom:0;left:0;right:0;height:46px;
+  background:rgba(7,8,13,0.94);backdrop-filter:blur(18px);
+  border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 24px;z-index:500;}
+.leg{display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.li{display:flex;align-items:center;gap:6px;cursor:default;}
+.ld{width:8px;height:8px;border-radius:50%;}
+.lr{width:8px;height:8px;border-radius:50%;border:1.5px dashed;background:transparent;}
+.ll{font-family:'SFMono-Regular',Consolas,monospace;font-size:7px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--text-dim);}
+.zc{display:flex;align-items:center;gap:6px;}
+.zb{width:24px;height:24px;border:1px solid var(--border);background:transparent;
+  color:var(--text-dim);font-size:13px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:all .14s;}
+.zb:hover{border-color:rgba(255,255,255,.2);color:var(--text);}
+#zpct{font-family:'SFMono-Regular',Consolas,monospace;font-size:9px;
+  color:var(--text-dim);min-width:34px;text-align:center;}
+
+/* ARENA */
+#arena{position:fixed;top:64px;left:0;right:0;bottom:46px;overflow:hidden;cursor:grab;}
+#arena.drag{cursor:grabbing;}
+#stage{position:absolute;width:4000px;height:2800px;transform-origin:0 0;}
+canvas#cvs{position:absolute;top:0;left:0;pointer-events:none;z-index:3;}
+#gbg{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.017) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.017) 1px,transparent 1px);
+  background-size:60px 60px;pointer-events:none;z-index:0;}
+
+/* HALOS */
+.rh{position:absolute;border-radius:50%;pointer-events:none;z-index:1;}
+
+/* REGION LABELS */
+.rl{position:absolute;pointer-events:none;z-index:4;display:flex;align-items:center;gap:9px;}
+.rl-ln{height:1px;width:28px;flex-shrink:0;}
+.rl-tx{font-family:'SFMono-Regular',Consolas,monospace;font-size:8.4px;
+  letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;opacity:.48;}
+
+/* NODES */
+.n{position:absolute;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  text-align:center;cursor:pointer;font-family:'SFMono-Regular',Consolas,monospace;
+  font-weight:500;text-transform:uppercase;letter-spacing:.06em;line-height:1.35;
+  padding:10px;user-select:none;
+  transition:transform .32s cubic-bezier(.22,1,.36,1),box-shadow .32s ease,opacity .38s ease,filter .32s ease;z-index:10;}
+.n:hover{transform:scale(1.11)!important;z-index:200;}
+.n.active{transform:scale(1.07)!important;z-index:200;}
+.xl{width:175px;height:175px;font-size:11px;}
+.lg{width:130px;height:130px;font-size:10px;}
+.md{width:96px;height:96px;font-size:8.8px;}
+.sm{width:72px;height:72px;font-size:8.4px;padding:6px;}
+
+.ppm{background:radial-gradient(circle at 38% 35%,rgba(224,92,42,.22),rgba(224,92,42,.04));border:1.5px solid rgba(224,92,42,.6);color:#f8b89a;}
+.ppm:hover{box-shadow:0 0 36px rgba(224,92,42,.35),inset 0 0 24px rgba(224,92,42,.08);}
+.lmx{background:radial-gradient(circle at 38% 35%,rgba(42,184,224,.22),rgba(42,184,224,.04));border:1.5px solid rgba(42,184,224,.6);color:#9ae8f8;}
+.lmx:hover{box-shadow:0 0 36px rgba(42,184,224,.35),inset 0 0 24px rgba(42,184,224,.08);}
+.psy{background:radial-gradient(circle at 38% 35%,rgba(168,85,247,.22),rgba(168,85,247,.04));border:1.5px solid rgba(168,85,247,.6);color:#d8b4fe;}
+.psy:hover{box-shadow:0 0 36px rgba(168,85,247,.35),inset 0 0 24px rgba(168,85,247,.08);}
+.rwd{background:radial-gradient(circle at 38% 35%,rgba(34,197,94,.2),rgba(34,197,94,.04));border:1.5px solid rgba(34,197,94,.6);color:#86efac;}
+.rwd:hover{box-shadow:0 0 36px rgba(34,197,94,.35),inset 0 0 24px rgba(34,197,94,.08);}
+.eng{background:radial-gradient(circle at 38% 35%,rgba(245,158,11,.22),rgba(245,158,11,.04));border:1.5px solid rgba(245,158,11,.6);color:#fcd34d;}
+.eng:hover{box-shadow:0 0 36px rgba(245,158,11,.35),inset 0 0 24px rgba(245,158,11,.08);}
+.gap{background:radial-gradient(circle at 38% 35%,rgba(244,63,94,.18),rgba(244,63,94,.04));
+  border:1.5px dashed rgba(244,63,94,.7);color:#fda4af;
+  animation:gpulse 2.8s ease-in-out infinite;}
+.gap:hover{box-shadow:0 0 40px rgba(244,63,94,.5),inset 0 0 28px rgba(244,63,94,.1);}
+@keyframes gpulse{0%,100%{box-shadow:0 0 12px rgba(244,63,94,.2);}50%{box-shadow:0 0 32px rgba(244,63,94,.5),0 0 64px rgba(244,63,94,.15);}}
+.mid{width:160px;height:160px;font-size:9.6px;background:radial-gradient(circle at 38% 34%,rgba(232,184,75,.18),rgba(244,63,94,.11) 44%,rgba(244,63,94,.035));border:1.7px solid rgba(232,184,75,.72);outline:1px solid rgba(244,63,94,.42);outline-offset:4px;color:#ffd38a;animation:midpulse 5.8s ease-in-out infinite;}
+.mid:hover{box-shadow:0 0 50px rgba(232,184,75,.28),0 0 80px rgba(244,63,94,.16),inset 0 0 30px rgba(232,184,75,.07);}
+@keyframes midpulse{0%,100%{box-shadow:0 0 22px rgba(244,63,94,.22),0 0 36px rgba(232,184,75,.10);}50%{box-shadow:0 0 42px rgba(244,63,94,.35),0 0 72px rgba(232,184,75,.18);}}
+.code{position:absolute;z-index:14;border-radius:999px;border:1px solid rgba(232,184,75,.34);background:rgba(14,13,18,.78);color:rgba(232,184,75,.86);font-family:'SFMono-Regular',Consolas,monospace;font-size:8px;letter-spacing:.09em;text-transform:uppercase;padding:8px 11px;box-shadow:0 0 20px rgba(232,184,75,.05);cursor:pointer;transition:opacity .38s ease,transform .28s cubic-bezier(.22,1,.36,1),box-shadow .28s ease,filter .3s ease;}
+.code:hover,.code.active{transform:scale(1.08);box-shadow:0 0 24px rgba(232,184,75,.20);z-index:220;}
+.prof{position:absolute;z-index:8;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:1px solid rgba(232,228,220,.18);background:rgba(232,228,220,.035);color:rgba(232,228,220,.54);font-family:'SFMono-Regular',Consolas,monospace;font-size:8px;letter-spacing:.08em;cursor:pointer;transition:opacity .38s ease,transform .28s cubic-bezier(.22,1,.36,1),border-color .28s ease,box-shadow .28s ease,filter .3s ease;}
+.prof:hover,.prof.active{transform:scale(1.18);border-color:rgba(232,184,75,.44);color:rgba(232,184,75,.82);box-shadow:0 0 18px rgba(232,184,75,.12);z-index:230;}
+.n.lit,.code.lit,.prof.lit{z-index:260!important;filter:brightness(1.35) saturate(1.22);box-shadow:0 0 34px rgba(232,184,75,.34),0 0 72px rgba(244,63,94,.16)!important;}
+.code.lit{border-color:rgba(232,184,75,.86);background:rgba(232,184,75,.10);color:#ffe2a3;}
+.prof.lit{border-color:rgba(232,184,75,.78);color:#ffe2a3;background:rgba(232,184,75,.07);}
+.contrib{position:absolute;width:250px;min-height:132px;padding:18px 18px 16px;border:1px solid rgba(232,184,75,.20);background:rgba(10,11,18,.46);backdrop-filter:blur(10px);box-shadow:0 0 42px rgba(232,184,75,.045);z-index:7;}
+.contrib .ct{font-family:'SFMono-Regular',Consolas,monospace;font-size:8.2px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.contrib .cb{font-size:13.5px;line-height:1.68;color:rgba(232,228,220,.58);font-weight:300;}
+body.mode-theorique .code,body.mode-theorique .prof{opacity:0;pointer-events:none;}
+body.mode-codebook .prof{opacity:.08;pointer-events:none;}
+body.mode-codebook .code{opacity:1;}
+body.mode-profils .code{opacity:.16;}
+body.mode-profils .prof{opacity:1;}
+body.mode-integrale .code{opacity:.82;}
+body.mode-integrale .prof{opacity:.72;}
+body.mode-codebook .n:not(.mid):not(.ctr):not(.nw),body.mode-profils .n:not(.mid):not(.ctr):not(.nw){opacity:.56;}
+body.mode-profils .mid,body.mode-codebook .mid,body.mode-integrale .mid{transform:scale(1.04);}
+body.mode-profils .contrib,body.mode-theorique .contrib{opacity:.52;}
+.ctr{background:radial-gradient(circle at 40% 38%,rgba(232,184,75,.18),rgba(232,184,75,.03));
+  border:2px solid var(--gold);color:var(--gold);font-size:11px;font-weight:700;
+  box-shadow:0 0 60px rgba(232,184,75,.2),inset 0 0 30px rgba(232,184,75,.04);
+  animation:cpulse 4s ease-in-out infinite;}
+@keyframes cpulse{0%,100%{box-shadow:0 0 60px rgba(232,184,75,.2),inset 0 0 30px rgba(232,184,75,.04);}50%{box-shadow:0 0 80px rgba(232,184,75,.32),inset 0 0 40px rgba(232,184,75,.07);}}
+.nw{background:radial-gradient(circle at 40% 38%,rgba(232,184,75,.12),rgba(232,184,75,.02));
+  border:2px dashed rgba(232,184,75,.6);color:var(--gold);
+  font-family:Georgia,serif;font-style:italic;font-size:14px;font-weight:700;letter-spacing:.03em;
+  animation:npulse 3.5s ease-in-out infinite;}
+@keyframes npulse{0%,100%{box-shadow:0 0 50px rgba(232,184,75,.15),0 0 0 0 rgba(232,184,75,0);}50%{box-shadow:0 0 80px rgba(232,184,75,.3),0 0 0 8px rgba(232,184,75,.05);}}
+
+/* PANEL */
+#panel{position:fixed;top:64px;right:-500px;width:480px;bottom:46px;
+  background:rgba(10,11,18,.97);backdrop-filter:blur(22px);
+  border-left:1px solid var(--border);
+  transition:right .48s cubic-bezier(0.16,1,0.3,1);z-index:400;overflow-y:auto;
+  display:flex;flex-direction:column;}
+#panel.open{right:0;}
+#ptbar{height:2px;width:100%;flex-shrink:0;transition:background .4s ease;}
+.pc{padding:26px 24px 40px;flex:1;transition:opacity .2s ease;}
+.pc.fading{opacity:0;}
+.p-eye{font-family:'SFMono-Regular',Consolas,monospace;font-size:8px;
+  letter-spacing:.2em;text-transform:uppercase;margin-bottom:9px;transition:color .4s ease;}
+.p-tit{font-family:Georgia,serif;font-size:22px;font-weight:700;line-height:1.2;
+  color:var(--text);margin-bottom:8px;}
+.p-src{font-family:'SFMono-Regular',Consolas,monospace;font-size:8.4px;
+  letter-spacing:.11em;text-transform:uppercase;color:var(--text-dim);
+  margin-bottom:18px;padding:5px 11px;border:1px solid var(--border);display:inline-block;}
+.p-div{height:1px;background:var(--border);margin-bottom:18px;}
+.p-body{font-size:15.8px;font-weight:300;line-height:1.82;color:rgba(232,228,220,.82);}
+.p-grid{display:grid;gap:12px;margin-top:18px;}
+.p-sec{border-top:1px solid var(--border);padding-top:13px;}
+.p-lbl{font-family:'SFMono-Regular',Consolas,monospace;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:rgba(232,184,75,.58);margin-bottom:7px;}
+.p-val{font-size:13.5px;line-height:1.68;color:rgba(232,228,220,.70);font-weight:300;}
+.p-tags{display:flex;gap:6px;flex-wrap:wrap;}
+.p-tag{font-family:'SFMono-Regular',Consolas,monospace;font-size:8px;letter-spacing:.07em;text-transform:uppercase;color:rgba(232,228,220,.68);border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);padding:5px 7px;}
+.quote{font-family:Georgia,serif;font-size:16.5px;line-height:1.78;font-style:italic;color:rgba(255,232,179,.88);padding:14px 16px;border-left:1px solid rgba(232,184,75,.55);background:rgba(232,184,75,.045);box-shadow:0 0 30px rgba(232,184,75,.035) inset;}
+.p-link{border:1px solid rgba(255,255,255,.075);background:rgba(255,255,255,.018);padding:10px 11px;margin-top:8px;}
+.p-link .lk-code{font-family:'SFMono-Regular',Consolas,monospace;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:rgba(232,184,75,.78);margin-bottom:5px;}
+.p-link .lk-line{font-size:13.2px;line-height:1.6;color:rgba(232,228,220,.68);font-weight:300;}
+.p-link .lk-verbatim{font-family:Georgia,serif;font-size:14px;line-height:1.62;font-style:italic;color:rgba(255,232,179,.78);margin-top:7px;}
+.link-list{display:grid;gap:7px;margin-top:8px;}
+.link-item{display:grid;grid-template-columns:74px 1fr;gap:8px;align-items:start;border:1px solid rgba(232,184,75,.10);background:rgba(232,184,75,.025);padding:8px 9px;}
+.link-item .li-code{font-family:'SFMono-Regular',Consolas,monospace;font-size:7px;letter-spacing:.08em;text-transform:uppercase;color:rgba(232,184,75,.82);line-height:1.45;}
+.link-item .li-map{font-size:12.8px;line-height:1.6;color:rgba(232,228,220,.70);font-weight:300;}
+.p-close{background:none;
+  border:1px solid var(--border);color:var(--text-dim);
+  font-family:'SFMono-Regular',Consolas,monospace;font-size:8.4px;
+  letter-spacing:.1em;padding:5px 9px;cursor:pointer;text-transform:uppercase;transition:all .14s;}
+.p-close:hover{border-color:rgba(255,255,255,.2);color:var(--text);}
+
+/* TOOLTIP */
+#tip{position:fixed;z-index:800;background:rgba(10,11,18,.96);backdrop-filter:blur(14px);
+  border:1px solid var(--border);padding:11px 14px;max-width:250px;pointer-events:none;
+  opacity:0;visibility:hidden;transition:opacity .14s ease,visibility .14s ease;}
+.t-src{font-family:'SFMono-Regular',Consolas,monospace;font-size:7px;letter-spacing:.17em;text-transform:uppercase;margin-bottom:5px;}
+.t-name{font-family:Georgia,serif;font-size:14px;font-weight:700;color:var(--text);line-height:1.2;margin-bottom:6px;}
+.t-hint{font-family:'SFMono-Regular',Consolas,monospace;font-size:7px;color:var(--text-dim);letter-spacing:.07em;}
+
+/* INTRO */
+#intro{position:fixed;inset:0;z-index:999;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  animation:fadeout .6s ease 2.2s forwards;pointer-events:none;}
+@keyframes fadeout{to{opacity:0;visibility:hidden;}}
+.i-tag{font-family:'SFMono-Regular',Consolas,monospace;font-size:9px;letter-spacing:.26em;
+  color:var(--gold);text-transform:uppercase;margin-bottom:16px;opacity:0;
+  animation:fi .5s ease .3s forwards;}
+@keyframes fi{to{opacity:1;}}
+.i-h{font-family:Georgia,serif;font-size:38px;font-weight:700;color:var(--text);
+  text-align:center;line-height:1.15;max-width:680px;opacity:0;
+  animation:fi .6s ease .6s forwards;}
+.i-h em{color:var(--gold);font-style:italic;}
+.i-sub{font-size:14px;font-weight:300;color:var(--text-dim);text-align:center;
+  margin-top:14px;max-width:480px;opacity:0;animation:fi .6s ease 1s forwards;}
+.i-bar{width:180px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  margin-top:26px;opacity:0;animation:fi .4s ease 1.5s forwards;}
+.i-author{font-family:'SFMono-Regular',Consolas,monospace;font-size:8.5px;letter-spacing:.2em;
+  color:var(--text-dim);text-transform:uppercase;margin-top:14px;opacity:0;animation:fi .4s ease 1.8s forwards;}
+
+.diag-toggle{position:fixed;left:24px;top:74px;z-index:620;font-family:'SFMono-Regular',Consolas,monospace;font-size:8.2px;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);background:rgba(10,11,18,.86);border:1px solid rgba(232,184,75,.38);padding:8px 12px;cursor:pointer;backdrop-filter:blur(14px);box-shadow:0 0 24px rgba(232,184,75,.08);}
+.diag-toggle:hover{background:rgba(232,184,75,.10);box-shadow:0 0 34px rgba(232,184,75,.14);}
+.choice-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:3px;}
+.choice{font-family:'SFMono-Regular',Consolas,monospace;font-size:8.5px;letter-spacing:.06em;text-transform:uppercase;color:rgba(232,228,220,.62);border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);padding:5px 7px;cursor:pointer;transition:all .14s;}
+.choice:hover{color:var(--gold);border-color:rgba(232,184,75,.42);background:rgba(232,184,75,.07);}
+.diag-help{font-size:12px;line-height:1.5;color:rgba(232,228,220,.48);margin-top:5px;font-weight:300;}
+.learn-box{border:1px solid rgba(232,184,75,.18);background:rgba(232,184,75,.045);padding:12px 13px;margin:12px 0 14px;box-shadow:0 0 28px rgba(232,184,75,.035) inset;}
+.learn-k{font-family:'SFMono-Regular',Consolas,monospace;font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:rgba(232,184,75,.86);margin-bottom:7px;}
+.learn-t{font-size:14.5px;line-height:1.6;color:rgba(232,228,220,.72);font-weight:300;}
+.learn-flow{font-family:'SFMono-Regular',Consolas,monospace;font-size:9.5px;letter-spacing:.05em;text-transform:uppercase;color:rgba(232,184,75,.72);margin-top:9px;line-height:1.55;}
+/* DIAGNOSTIC MANAGER */
+#diag{position:fixed;left:24px;top:86px;width:430px;max-height:calc(100vh - 154px);overflow:auto;z-index:390;background:rgba(10,11,18,.96);backdrop-filter:blur(22px);border:1px solid rgba(232,184,75,.16);box-shadow:0 0 60px rgba(0,0,0,.35);display:block;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;}
+#diag.open{opacity:1;pointer-events:auto;}
+.diag-c{padding:18px 18px 20px;}
+.diag-eye{font-family:'SFMono-Regular',Consolas,monospace;font-size:8.2px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.diag-title{font-family:Georgia,serif;font-size:21px;line-height:1.18;font-weight:700;color:var(--text);margin-bottom:12px;}
+.diag-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;}
+.diag-field{display:flex;flex-direction:column;gap:5px;}
+.diag-field.full{grid-column:1/-1;}
+.diag-field label{font-family:'SFMono-Regular',Consolas,monospace;font-size:7.6px;letter-spacing:.12em;text-transform:uppercase;color:rgba(232,184,75,.58);}
+.diag-field input,.diag-field select,.diag-field textarea{width:100%;border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);color:rgba(232,228,220,.86);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:13.5px;padding:9px 10px;outline:none;border-radius:0;}
+.diag-field textarea{min-height:92px;resize:vertical;line-height:1.45;}
+.diag-actions{display:flex;gap:8px;margin-top:12px;}
+.diag-actions .btn{flex:1;text-align:center;}
+.diag-result{margin-top:14px;border-top:1px solid var(--border);padding-top:12px;display:none;}
+.diag-result.open{display:block;}
+.match-row{border:1px solid rgba(232,184,75,.11);background:rgba(232,184,75,.025);padding:8px 9px;margin-top:7px;}
+.match-head{display:flex;justify-content:space-between;gap:10px;font-family:'SFMono-Regular',Consolas,monospace;font-size:7px;letter-spacing:.09em;text-transform:uppercase;color:rgba(232,184,75,.86);}
+.match-body{font-size:13px;line-height:1.55;color:rgba(232,228,220,.68);margin-top:5px;}
+
+/* READABILITY OVERRIDE · PRESENTATION MODE */
+.h-eye{font-size:10px!important;letter-spacing:.18em!important;}
+.h-tit{font-size:22px!important;line-height:1.08!important;}
+.chip{padding:7px 13px!important;}
+.chip .val{font-size:18px!important;}
+.chip .val.name{font-size:13px!important;}
+.chip .lbl{font-size:8px!important;letter-spacing:.12em!important;}
+.mode-btn{font-size:9px!important;padding:9px 12px!important;}
+.btn{font-size:9px!important;padding:9px 14px!important;}
+.ll{font-size:9px!important;letter-spacing:.06em!important;}
+#zpct{font-size:11px!important;}
+.zb{width:28px!important;height:28px!important;font-size:15px!important;}
+.rl-tx{font-size:10px!important;letter-spacing:.15em!important;opacity:.62!important;}
+.rl-ln{width:36px!important;}
+.xl{font-size:13px!important;}
+.lg{font-size:12px!important;}
+.md{font-size:10.8px!important;}
+.sm{font-size:10px!important;}
+.mid{width:168px!important;height:168px!important;font-size:11.2px!important;line-height:1.28!important;}
+.nw{font-size:16px!important;line-height:1.28!important;}
+.ctr{font-size:13.5px!important;}
+.code{font-size:10px!important;padding:10px 13px!important;letter-spacing:.08em!important;}
+.prof{width:50px!important;height:50px!important;font-size:10px!important;}
+.p-eye{font-size:10px!important;letter-spacing:.18em!important;}
+.p-tit{font-size:29px!important;line-height:1.12!important;}
+.p-src{font-size:10px!important;letter-spacing:.10em!important;padding:7px 12px!important;}
+.p-body{font-size:18px!important;line-height:1.82!important;}
+.p-lbl{font-size:10px!important;letter-spacing:.15em!important;margin-bottom:9px!important;}
+.p-val{font-size:16px!important;line-height:1.7!important;}
+.p-tag{font-size:10px!important;padding:7px 9px!important;letter-spacing:.06em!important;}
+.quote{font-size:19px!important;line-height:1.75!important;padding:16px 18px!important;}
+.p-link{padding:13px 14px!important;margin-top:10px!important;}
+.p-link .lk-code{font-size:10px!important;line-height:1.5!important;}
+.p-link .lk-line{font-size:15px!important;line-height:1.65!important;}
+.p-link .lk-verbatim{font-size:16px!important;line-height:1.65!important;}
+.link-item{grid-template-columns:108px 1fr!important;padding:11px 12px!important;}
+.link-item .li-code{font-size:10px!important;line-height:1.5!important;}
+.link-item .li-map{font-size:15px!important;line-height:1.62!important;}
+.t-src{font-size:9px!important;}
+.t-name{font-size:17px!important;}
+.t-hint{font-size:9px!important;}
+#tip{max-width:330px!important;padding:14px 16px!important;}
+.i-tag{font-size:11px!important;}
+.i-h{font-size:46px!important;}
+.i-sub{font-size:17px!important;line-height:1.5!important;max-width:620px!important;}
+.i-author{font-size:10px!important;}
+.diag-toggle{font-size:10px!important;padding:10px 14px!important;}
+.diag-title{font-size:26px!important;line-height:1.12!important;}
+.diag-eye{font-size:10px!important;letter-spacing:.16em!important;}
+.diag-field label{font-size:9.5px!important;}
+.diag-field input,.diag-field select,.diag-field textarea{font-size:16px!important;padding:11px 12px!important;}
+.diag-field textarea{min-height:118px!important;}
+.match-head{font-size:10px!important;}
+.match-body{font-size:15px!important;line-height:1.6!important;}
+.match-row{padding:11px 12px!important;}
+.p-close{font-size:9.5px!important;padding:7px 10px!important;}
+
+/* ═══ UI IMPROVEMENTS ═══ */
+
+/* Header — refined chrome */
+#hdr{height:60px;border-bottom:1px solid rgba(255,255,255,0.07);
+  box-shadow:0 1px 0 rgba(232,184,75,.04),0 4px 24px rgba(0,0,0,.28);}
+.h-tit{font-size:16px!important;letter-spacing:.01em;}
+.chip{border-radius:2px;transition:border-color .18s,background .18s;}
+.chip:hover{border-color:rgba(232,184,75,.22);background:rgba(232,184,75,.04);}
+.modes{border-radius:2px;gap:3px;}
+.mode-btn{border-radius:1px;transition:all .18s cubic-bezier(.25,0,0,1);}
+.mode-btn.active{box-shadow:0 0 14px rgba(232,184,75,.12) inset,0 0 0 1px rgba(232,184,75,.3)!important;}
+.btn{border-radius:2px;transition:all .18s cubic-bezier(.25,0,0,1);}
+.btn-gold:hover{box-shadow:0 0 20px rgba(232,184,75,.22);}
+
+/* Close buttons — unified style */
+.p-close{border-radius:2px;transition:all .15s;display:flex;align-items:center;gap:5px;}
+.p-close:hover{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.16);color:var(--text);}
+
+/* Info panel — smoother slide */
+#panel{box-shadow:-8px 0 40px rgba(0,0,0,.38),inset 1px 0 0 rgba(255,255,255,.03);}
+#ptbar{height:2px;transition:background .25s;}
+.pc{padding:24px 22px 48px;}
+
+/* Diagnostic Manager — with dedicated header bar + close */
+#diag{border:1px solid rgba(232,184,75,.14);
+  box-shadow:0 8px 48px rgba(0,0,0,.45),0 0 0 1px rgba(232,184,75,.05),0 0 60px rgba(232,184,75,.04);
+  transition:opacity .28s cubic-bezier(0.16,1,0.3,1),transform .28s cubic-bezier(0.16,1,0.3,1);}
+#diag:not(.open){transform:translateY(-10px) scale(0.99);}
+#diag.open{transform:translateY(0) scale(1);}
+.diag-panel-hdr{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  padding:16px 18px 0;border-bottom:1px solid rgba(255,255,255,.055);padding-bottom:14px;margin-bottom:4px;
+  position:sticky;top:0;background:rgba(10,11,18,.98);backdrop-filter:blur(22px);z-index:2;}
+.diag-close-btn{flex-shrink:0;width:28px;height:28px;border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.03);color:rgba(232,228,220,.42);
+  font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .15s;border-radius:2px;line-height:1;margin-top:2px;}
+.diag-close-btn:hover{border-color:rgba(244,63,94,.45);color:#f87171;background:rgba(244,63,94,.07);}
+.diag-inner{padding:12px 18px 20px;}
+
+/* Session panel — cleaner top bar */
+#sessionPanel{border:1px solid rgba(232,184,75,.13);
+  box-shadow:0 -4px 32px rgba(0,0,0,.38),0 0 0 1px rgba(232,184,75,.04);}
+.session-top{border-bottom:1px solid rgba(255,255,255,.055);padding-bottom:12px;margin-bottom:4px;}
+.session-c{padding:14px 16px 18px;}
+
+/* Floating toggle buttons — more refined */
+.diag-toggle,.session-toggle{border-radius:2px;transition:all .18s;
+  box-shadow:0 2px 16px rgba(0,0,0,.28);}
+.diag-toggle:hover{box-shadow:0 2px 20px rgba(232,184,75,.18);}
+.session-toggle:hover{box-shadow:0 2px 20px rgba(232,184,75,.14);}
+
+/* Tooltip — subtle polish */
+#tip{border-radius:2px;box-shadow:0 4px 22px rgba(0,0,0,.42);}
+
+/* Zoom controls */
+.zb{border-radius:2px;transition:all .14s;}
+.zc{gap:8px;}
+
+/* Login card — subtle depth */
+.login-card{border-radius:3px;box-shadow:0 0 90px rgba(0,0,0,.55),0 0 70px rgba(232,184,75,.08),
+  inset 0 1px 0 rgba(255,255,255,.04);}
+.login-field input:focus{border-color:rgba(232,184,75,.55);background:rgba(255,255,255,.06);}
+
+/* Footer bar */
+#ftr{box-shadow:0 -1px 0 rgba(232,184,75,.04),0 -4px 24px rgba(0,0,0,.28);}
+
+/* Scrollbar — refined */
+#diag::-webkit-scrollbar,#panel::-webkit-scrollbar,#sessionPanel::-webkit-scrollbar{width:4px;}
+#diag::-webkit-scrollbar-track,#panel::-webkit-scrollbar-track,#sessionPanel::-webkit-scrollbar-track{background:transparent;}
+#diag::-webkit-scrollbar-thumb,#panel::-webkit-scrollbar-thumb,#sessionPanel::-webkit-scrollbar-thumb{background:rgba(232,184,75,.18);border-radius:2px;}
+#diag::-webkit-scrollbar-thumb:hover,#panel::-webkit-scrollbar-thumb:hover,#sessionPanel::-webkit-scrollbar-thumb:hover{background:rgba(232,184,75,.34);}
+
+/* Session metrics — elevated */
+.session-metric{border-radius:2px;transition:border-color .14s,background .14s;}
+.session-metric:hover{border-color:rgba(232,184,75,.16);background:rgba(232,184,75,.04);}
+.match-row{border-radius:2px;transition:border-color .14s,background .14s;}
+.match-row:hover{border-color:rgba(232,184,75,.2);background:rgba(232,184,75,.04);}
+
+/* Input fields — better focus ring */
+.diag-field input:focus,.diag-field select:focus,.diag-field textarea:focus{
+  border-color:rgba(232,184,75,.45)!important;
+  box-shadow:0 0 0 2px rgba(232,184,75,.07);}
+.diag-field input,.diag-field select,.diag-field textarea{border-radius:2px;transition:border-color .14s,box-shadow .14s;}
+.diag-field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='rgba(232,184,75,.5)' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px!important;}
+
+/* Choice pills — elevated */
+.choice{border-radius:2px;transition:all .14s;}
+.choice:hover{transform:translateY(-1px);box-shadow:0 2px 10px rgba(232,184,75,.12);}
+
+/* Session item */
+.session-item{border-radius:2px;transition:border-color .14s,background .14s;}
+.session-item:hover{border-color:rgba(232,184,75,.2);background:rgba(232,184,75,.045);}
+
+/* Turnover box */
+.turnover-box{border-radius:2px;}
+.diag-result .turnover-box{margin-top:12px;}
+
+/* ═══ CONTINUED UI IMPROVEMENTS ═══ */
+
+/* Login overlay — richer depth */
+#loginOverlay{background:
+  radial-gradient(ellipse 80% 60% at 50% 40%,rgba(232,184,75,.07),transparent 60%),
+  radial-gradient(ellipse 50% 40% at 20% 70%,rgba(244,63,94,.06),transparent 50%),
+  radial-gradient(ellipse 40% 35% at 80% 20%,rgba(42,184,224,.04),transparent 50%),
+  rgba(5,6,10,.98);
+  animation:loginbg 8s ease-in-out infinite alternate;}
+@keyframes loginbg{from{background-position:0 0;}to{background-position:0 20px;}}
+
+/* Login card — elevated + animated border */
+.login-card{
+  border-radius:3px;
+  border-color:rgba(232,184,75,.22);
+  box-shadow:0 0 120px rgba(0,0,0,.6),0 0 80px rgba(232,184,75,.08),
+    inset 0 1px 0 rgba(255,255,255,.05),inset 0 -1px 0 rgba(232,184,75,.04);
+  position:relative;overflow:hidden;}
+.login-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,rgba(232,184,75,.7),rgba(244,63,94,.4),rgba(232,184,75,.7),transparent);
+  background-size:200% 100%;animation:loginbar 3s ease-in-out infinite;}
+@keyframes loginbar{0%,100%{background-position:0 0;}50%{background-position:100% 0;}}
+.login-card::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:120px;height:1px;background:linear-gradient(90deg,transparent,rgba(232,184,75,.25),transparent);}
+
+.login-k{display:flex;align-items:center;gap:8px;letter-spacing:.18em;}
+.login-k::before{content:'';width:14px;height:1px;background:var(--gold);}
+.login-title{letter-spacing:.01em;}
+.login-sub{font-size:16px;line-height:1.65;border-left:2px solid rgba(232,184,75,.22);padding-left:14px;margin-left:2px;}
+.login-field input{border-radius:2px;transition:border-color .15s,background .15s,box-shadow .15s;}
+.login-field input:focus{border-color:rgba(232,184,75,.6);background:rgba(232,184,75,.04);box-shadow:0 0 0 3px rgba(232,184,75,.06);}
+.login-actions .btn-gold{position:relative;overflow:hidden;}
+.login-actions .btn-gold::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);transform:translateX(-100%);transition:transform .4s;}
+.login-actions .btn-gold:hover::after{transform:translateX(100%);}
+.login-note{border-top:1px solid rgba(255,255,255,.05);padding-top:14px;margin-top:0;font-size:13px;color:rgba(232,228,220,.42);}
+
+/* Floating button dock — refined with active glow */
+.diag-toggle{
+  background:rgba(10,11,18,.92);
+  border:1px solid rgba(232,184,75,.28);
+  box-shadow:0 2px 20px rgba(0,0,0,.32),0 0 14px rgba(232,184,75,.06);
+  letter-spacing:.14em;
+  display:flex;align-items:center;gap:7px;}
+.diag-toggle::before{content:'⬡';font-size:10px;opacity:.7;}
+.diag-toggle:hover{background:rgba(232,184,75,.09);border-color:rgba(232,184,75,.48);
+  box-shadow:0 2px 24px rgba(0,0,0,.32),0 0 22px rgba(232,184,75,.14);}
+.diag-toggle.dock-active{border-color:rgba(232,184,75,.55);background:rgba(232,184,75,.10);
+  box-shadow:0 2px 20px rgba(0,0,0,.32),0 0 28px rgba(232,184,75,.18);}
+
+.session-toggle{
+  background:rgba(10,11,18,.92);
+  border:1px solid rgba(232,184,75,.22);
+  box-shadow:0 2px 20px rgba(0,0,0,.32),0 0 12px rgba(232,184,75,.05);
+  letter-spacing:.13em;
+  display:flex;align-items:center;gap:7px;position:relative;}
+.session-toggle::before{content:'≡';font-size:14px;opacity:.6;font-weight:300;}
+.session-toggle:hover{background:rgba(232,184,75,.08);border-color:rgba(232,184,75,.40);
+  box-shadow:0 2px 24px rgba(0,0,0,.32),0 0 18px rgba(232,184,75,.12);}
+.session-toggle.dock-active{border-color:rgba(232,184,75,.5);background:rgba(232,184,75,.09);
+  box-shadow:0 2px 20px rgba(0,0,0,.32),0 0 26px rgba(232,184,75,.15);}
+
+/* Profile count badge on session toggle */
+.session-badge{display:none;position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;
+  background:var(--gold);color:var(--bg);
+  font-family:'SFMono-Regular',Consolas,monospace;font-size:8px;font-weight:700;
+  border-radius:10px;align-items:center;justify-content:center;padding:0 4px;
+  box-shadow:0 0 8px rgba(232,184,75,.4);}
+.session-badge.visible{display:flex;}
+
+/* Learn box — elevated */
+.learn-box{
+  border-color:rgba(232,184,75,.20);
+  background:rgba(232,184,75,.035);
+  position:relative;overflow:hidden;}
+.learn-box::before{content:'';position:absolute;top:0;left:0;width:2px;height:100%;
+  background:linear-gradient(to bottom,rgba(232,184,75,.6),rgba(244,63,94,.4));}
+.learn-flow{margin-top:11px;padding:8px 10px;background:rgba(0,0,0,.2);
+  border:1px solid rgba(255,255,255,.04);}
+
+/* Smooth diag-result reveal */
+.diag-result{max-height:0;overflow:hidden;transition:max-height .38s cubic-bezier(.25,1,.5,1);
+  margin-top:14px;border-top:none;padding-top:0;}
+.diag-result.open{max-height:2000px;border-top:1px solid var(--border);padding-top:12px;}
+
+/* Info panel — p-src badge */
+.p-src{border-radius:2px;}
+
+/* Verbatim quote — more atmosphere */
+.quote{border-left:2px solid rgba(232,184,75,.55);border-radius:0 2px 2px 0;}
+
+/* Contribution box — elevated */
+.contrib{border-radius:3px;
+  border-color:rgba(232,184,75,.18);
+  box-shadow:0 4px 28px rgba(0,0,0,.28),0 0 0 1px rgba(232,184,75,.04);}
+.contrib .ct{letter-spacing:.2em;}
+
+/* Mode buttons — tighter gap, better active indicator */
+.modes{gap:2px;padding:4px;}
+.mode-btn:hover{background:rgba(255,255,255,.03);}
+
+/* p-tag — subtle glow on hover */
+.p-tag:hover{border-color:rgba(232,184,75,.28);color:var(--gold);background:rgba(232,184,75,.06);cursor:default;}
+
+/* Session title cleaner */
+.session-title{letter-spacing:.01em;}
+
+/* Turnover rate — subtle pulse */
+.turnover-rate{background:linear-gradient(135deg,#f6c65b,#e8a320);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+/* Diag actions button full-width improved */
+.diag-actions{gap:8px;margin-top:14px;}
+.diag-actions .btn{flex:1;text-align:center;border-radius:2px;}
+.diag-actions .btn-gold:hover{box-shadow:0 0 22px rgba(232,184,75,.24);}
+
+/* Match rows — colored left border by score */
+.match-row{border-left:2px solid rgba(232,184,75,.3);}
+
+/* Intro — sharper */
+#intro{background:var(--bg);}
+.i-h em{text-shadow:0 0 40px rgba(232,184,75,.25);}
+.i-bar{background:linear-gradient(90deg,transparent,var(--gold),rgba(244,63,94,.6),var(--gold),transparent);}
+
+/* Arena cursor improvements */
+#arena{top:60px;}
+
+/* Reduce diag-toggle top to match arena top */
+.diag-toggle{top:78px!important;}
+.session-toggle{top:78px!important;}
+
+/* MANAGER SESSION SIMULATION */
+#loginOverlay{position:fixed;inset:0;z-index:12000;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 38%,rgba(232,184,75,.10),transparent 30%),radial-gradient(circle at 22% 62%,rgba(244,63,94,.08),transparent 32%),rgba(5,6,10,.97);backdrop-filter:blur(18px);}
+.login-card{width:min(520px,calc(100vw - 36px));border:1px solid rgba(232,184,75,.18);background:linear-gradient(180deg,rgba(16,18,27,.96),rgba(8,9,14,.98));box-shadow:0 0 90px rgba(0,0,0,.55),0 0 70px rgba(232,184,75,.08);padding:34px 34px 30px;}
+.login-k{font-family:'SFMono-Regular',Consolas,monospace;font-size:11px;letter-spacing:.20em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;}
+.login-title{font-family:Georgia,serif;font-size:34px;line-height:1.1;color:var(--text);font-weight:700;margin-bottom:10px;}
+.login-sub{font-size:18px;line-height:1.6;color:rgba(232,228,220,.72);margin-bottom:20px;}
+.login-field{margin-top:14px;}
+.login-field label{display:block;font-family:'SFMono-Regular',Consolas,monospace;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:rgba(232,184,75,.72);margin-bottom:7px;}
+.login-field input{width:100%;box-sizing:border-box;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.12);color:var(--text);padding:14px 14px;font-size:19px;outline:none;}
+.login-field input:focus{border-color:rgba(232,184,75,.55);box-shadow:0 0 0 2px rgba(232,184,75,.08);}
+.login-actions{display:flex;gap:10px;align-items:center;margin-top:20px;}
+.login-actions .btn{font-size:13px;padding:12px 16px;}
+.login-note{font-size:14px;line-height:1.55;color:rgba(232,228,220,.55);margin-top:14px;}
+#sessionPanel{position:fixed;right:24px;bottom:58px;width:430px;max-height:42vh;overflow:auto;z-index:360;background:rgba(8,9,14,.94);backdrop-filter:blur(20px);border:1px solid rgba(232,184,75,.15);box-shadow:0 0 55px rgba(0,0,0,.38);display:block;opacity:0;pointer-events:none;transition:opacity .28s cubic-bezier(0.16,1,0.3,1),transform .28s cubic-bezier(0.16,1,0.3,1);transform:translateY(12px) scale(0.99);}
+#sessionPanel.open{opacity:1;pointer-events:auto;transform:translateY(0) scale(1);}
+.session-c{padding:16px 16px 18px;}
+.session-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px;}
+.session-title{font-family:Georgia,serif;font-size:23px;line-height:1.15;color:var(--text);font-weight:700;}
+.session-user{font-family:'SFMono-Regular',Consolas,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(232,184,75,.72);margin-top:5px;}
+.session-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0;}
+.session-metric{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.025);padding:10px;}
+.session-num{font-family:Georgia,serif;font-size:24px;color:var(--gold);font-weight:700;line-height:1;}
+.session-lbl{font-family:'SFMono-Regular',Consolas,monospace;font-size:8px;letter-spacing:.10em;text-transform:uppercase;color:rgba(232,228,220,.58);margin-top:6px;line-height:1.35;}
+.session-list{border-top:1px solid rgba(255,255,255,.08);margin-top:12px;padding-top:8px;}
+.session-item{border:1px solid rgba(232,184,75,.10);background:rgba(232,184,75,.025);padding:9px 10px;margin-top:8px;}
+.session-item-head{display:flex;justify-content:space-between;gap:10px;font-family:'SFMono-Regular',Consolas,monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:rgba(232,184,75,.84);}
+.session-item-body{font-size:14px;line-height:1.45;color:rgba(232,228,220,.68);margin-top:5px;}
+.turnover-box{border:1px solid rgba(244,63,94,.18);background:rgba(244,63,94,.035);padding:11px 12px;margin-top:12px;}
+.turnover-formula{font-family:'SFMono-Regular',Consolas,monospace;font-size:10px;line-height:1.5;color:rgba(232,228,220,.72);text-transform:uppercase;letter-spacing:.07em;}
+.turnover-rate{font-family:Georgia,serif;font-size:31px;line-height:1.05;color:#f6c65b;font-weight:700;margin-top:6px;}
+.turnover-caption{font-size:14px;line-height:1.5;color:rgba(232,228,220,.62);margin-top:6px;}
+.diag-field.compact input{font-size:17px;}
+.session-toggle{position:fixed;right:24px;top:86px;z-index:380;border:1px solid rgba(232,184,75,.24);background:rgba(232,184,75,.08);color:var(--gold);font-family:'SFMono-Regular',Consolas,monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:10px 13px;backdrop-filter:blur(14px);cursor:pointer;}
+.session-toggle:hover{background:rgba(232,184,75,.14);}
+</style>
+</head>
+<body>
+<div id="loginOverlay">
+  <div class="login-card">
+    <div class="login-k">MIDDTH Manager Access · Simulation</div>
+    <div class="login-title">Session Diagnostic Hôtelier</div>
+    <div class="login-sub">Prototype d’accès manager : saisie des profils, lecture des patterns et estimation du taux de rotation de l’établissement.</div>
+    <div class="login-field"><label>Nom d’utilisateur</label><input id="loginUser" value="" placeholder="SAMY.EFMH" autocomplete="off"></div>
+    <div class="login-field"><label>Mot de passe</label><input id="loginPass" value="" placeholder="2026" type="password" autocomplete="off"></div>
+    <div class="login-actions"><button class="btn btn-gold" onclick="enterManagerSession()">Entrer dans la session</button><button class="btn btn-g" onclick="demoFillLogin()">Préremplir</button></div>
+    <div class="login-note">Accès simulé pour la démonstration : aucun verrouillage réel. L’identifiant attendu est montré pour reproduire ce que verrait un manager.</div>
+  </div>
+</div>
+
+<div id="intro">
+  <div class="i-tag">Étude de Cas · Management Hôtelier</div>
+  <h1 class="i-h">MIDDTH <em>Carte 2</em><br>Architecture Opérationnelle</h1>
+  <p class="i-sub">Cartographie neurale, codebook synergisé, profils E01-E16 et modèle contributif</p>
+  <div class="i-bar"></div>
+  <div class="i-author">Samy Mohamed Ambes</div>
+</div>
+
+<div id="hdr">
+  <div class="h-left">
+    <div class="h-eye">Mémoire de Recherche — Industrie Hôtelière &amp; Touristique</div>
+    <div class="h-tit">MIDDTH — Carte 2 Finale · Méthodologie Opérationnelle</div>
+  </div>
+  <div class="h-right">
+    <div class="chip"><div class="val">4</div><div class="lbl">Théories</div></div>
+    <div class="chip"><div class="val">7</div><div class="lbl">Codes</div></div><div class="chip"><div class="val">5</div><div class="lbl">Lacunes</div></div><div class="chip"><div class="val">16</div><div class="lbl">Profils</div></div>
+    <div class="chip"><div class="val" style="color:var(--gold)">MIDDTH</div><div class="lbl">Carte 2 finale</div></div>
+    <div class="chip"><div class="val name">Samy Mohamed Ambes</div><div class="lbl">Créateur</div></div>
+    <div class="modes"><button class="mode-btn active" data-mode="theorique" onclick="setMode('theorique')">Théorique</button><button class="mode-btn" data-mode="codebook" onclick="setMode('codebook')">Codebook</button><button class="mode-btn" data-mode="profils" onclick="setMode('profils')">Profils</button><button class="mode-btn" data-mode="integrale" onclick="setMode('integrale')">Carte 2</button><button class="mode-btn" data-mode="diagnostic" onclick="setMode('diagnostic');openDiagnostic()">Diagnostic</button></div><div class="h-btns">
+      <button class="btn btn-g" onclick="resetView()">↺ Reset</button>
+      <button class="btn btn-gold" onclick="showIntro()">Lire le modèle</button>
+    </div>
+  </div>
+</div>
+
+<button class="diag-toggle" id="diagToggleBtn" onclick="setMode('diagnostic');openDiagnostic()">Diagnostic Manager</button>
+<button class="session-toggle" id="sessionToggleBtn" onclick="toggleSessionPanel()">Session / Taux<span class="session-badge" id="sessionBadge">0</span></button>
+
+<div id="panel">
+  <div id="ptbar"></div>
+  <div class="pc">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <div class="p-eye" id="peye" style="margin-bottom:0;">—</div>
+      <button class="diag-close-btn" onclick="closePanel()" title="Fermer">✕</button>
+    </div>
+    <div class="p-tit" id="ptit">—</div>
+    <div class="p-src" id="psrc">—</div>
+    <div class="p-div"></div>
+    <div class="p-body" id="pbody">Cliquez sur n'importe quel nœud de la carte pour afficher une description théorique détaillée.</div>
+  </div>
+</div>
+
+<div id="tip">
+  <div class="t-src" id="tsrc"></div>
+  <div class="t-name" id="tname"></div>
+  <div class="t-hint">Cliquer pour détails complets →</div>
+</div>
+
+
+<div id="diag">
+  <div class="diag-panel-hdr">
+    <div>
+      <div class="diag-eye">MIDDTH Diagnostic Matching System</div>
+      <div class="diag-title">Diagnostic Manager</div>
+    </div>
+    <button class="diag-close-btn" onclick="closeDiagnostic()" title="Fermer">✕</button>
+  </div>
+  <div class="diag-c diag-inner">
+    <div class="learn-box">
+      <div class="learn-k">Apprentissage contributif</div>
+      <div class="learn-t">Chaque manager peut entrer un nouveau profil terrain avec les mêmes variables que les profils prototypes : âge, génération, poste, contrat, ancienneté, éducation, établissement et signaux observés. Chaque profil ajoute une observation au modèle : plus la base contient de cas, plus les similarités, les codes activés et les patterns de turnover deviennent précis.</div>
+      <div class="learn-flow">Nouveau profil → codes détectés → profils similaires → patterns enrichis → MIDDTH plus robuste</div>
+    </div>
+    <div class="diag-grid">
+      <div class="diag-field"><label>Âge</label><input id="dAge" type="number" min="16" max="70" placeholder="25"><div class="choice-row"><button class="choice" onclick="setDiagValue('dAge','23')">23</button><button class="choice" onclick="setDiagValue('dAge','27')">27</button><button class="choice" onclick="setDiagValue('dAge','35')">35</button><button class="choice" onclick="setDiagValue('dAge','42')">42</button></div></div>
+      <div class="diag-field"><label>Génération</label><select id="dGen"><option value="">Auto</option><option>Z</option><option>Y</option><option>X</option></select><div class="choice-row"><button class="choice" onclick="setDiagValue('dGen','Z')">Gen Z</button><button class="choice" onclick="setDiagValue('dGen','Y')">Gen Y</button><button class="choice" onclick="setDiagValue('dGen','X')">Gen X</button></div></div>
+      <div class="diag-field full"><label>Poste</label><input id="dPost" placeholder="réceptionniste, serveur, night auditor..."><div class="choice-row"><button class="choice" onclick="setDiagValue('dPost','réceptionniste')">Réception</button><button class="choice" onclick="setDiagValue('dPost','serveur')">Serveur</button><button class="choice" onclick="setDiagValue('dPost','femme de chambre')">Chambre</button><button class="choice" onclick="setDiagValue('dPost','night auditor')">Night auditor</button><button class="choice" onclick="setDiagValue('dPost','manager')">Manager</button><button class="choice" onclick="setDiagValue('dPost','RH')">RH</button></div></div>
+      <div class="diag-field"><label>Contrat</label><select id="dContract"><option value="">Non précisé</option><option>CDI</option><option>CDD</option><option>saisonnier</option><option>extra</option><option>stage</option><option>alternance</option></select><div class="choice-row"><button class="choice" onclick="setDiagValue('dContract','CDI')">CDI</button><button class="choice" onclick="setDiagValue('dContract','CDD')">CDD</button><button class="choice" onclick="setDiagValue('dContract','saisonnier')">Saisonnier</button><button class="choice" onclick="setDiagValue('dContract','extra')">Extra</button></div></div>
+      <div class="diag-field"><label>Ancienneté</label><select id="dSeniority"><option value="">Non précisée</option><option>moins de 2 ans</option><option>2-5 ans</option><option>5-10 ans</option><option>plus de 10 ans</option><option>départ récent</option></select><div class="choice-row"><button class="choice" onclick="setDiagValue('dSeniority','moins de 2 ans')">-2 ans</button><button class="choice" onclick="setDiagValue('dSeniority','2-5 ans')">2-5 ans</button><button class="choice" onclick="setDiagValue('dSeniority','plus de 10 ans')">10+ ans</button><button class="choice" onclick="setDiagValue('dSeniority','départ récent')">Départ</button></div></div>
+      <div class="diag-field"><label>Éducation</label><select id="dEdu"><option value="">Non précisée</option><option>Bac</option><option>BTS hôtellerie</option><option>Licence</option><option>Master</option><option>formation interne</option><option>sans diplôme hôtelier</option></select><div class="choice-row"><button class="choice" onclick="setDiagValue('dEdu','BTS hôtellerie')">BTS</button><button class="choice" onclick="setDiagValue('dEdu','Licence')">Licence</button><button class="choice" onclick="setDiagValue('dEdu','Master')">Master</button><button class="choice" onclick="setDiagValue('dEdu','formation interne')">Interne</button></div></div>
+      <div class="diag-field"><label>Établissement</label><select id="dHotel"><option value="">Non précisé</option><option>chaîne 3 étoiles</option><option>resort 4 étoiles</option><option>palace</option><option>économique</option><option>urbain</option><option>groupe hôtelier</option><option>restaurant hôtelier</option></select><div class="choice-row"><button class="choice" onclick="setDiagValue('dHotel','chaîne 3 étoiles')">Chaîne 3★</button><button class="choice" onclick="setDiagValue('dHotel','resort 4 étoiles')">Resort 4★</button><button class="choice" onclick="setDiagValue('dHotel','palace')">Palace</button><button class="choice" onclick="setDiagValue('dHotel','économique')">Éco</button></div></div>
+      <div class="diag-field"><label>Statut turnover</label><select id="dStatus"><option value="risque">Risque / intention</option><option value="actif">Toujours en poste</option><option value="parti">Départ effectif</option></select><div class="choice-row"><button class="choice" onclick="setDiagValue('dStatus','risque')">Risque</button><button class="choice" onclick="setDiagValue('dStatus','parti')">Parti</button><button class="choice" onclick="setDiagValue('dStatus','actif')">Actif</button></div></div>
+      <div class="diag-field compact"><label>Effectif moyen hôtel</label><input id="dWorkforce" type="number" min="1" placeholder="Ex : 80"><div class="choice-row"><button class="choice" onclick="setDiagValue('dWorkforce','50')">50</button><button class="choice" onclick="setDiagValue('dWorkforce','80')">80</button><button class="choice" onclick="setDiagValue('dWorkforce','120')">120</button></div><div class="diag-help">Base RH pour le taux de rotation.</div></div>
+      <div class="diag-field compact"><label>Départs période</label><input id="dDepartures" type="number" min="0" placeholder="Auto ou ex : 12"><div class="choice-row"><button class="choice" onclick="setDiagValue('dDepartures','5')">5</button><button class="choice" onclick="setDiagValue('dDepartures','12')">12</button><button class="choice" onclick="setDiagValue('dDepartures','20')">20</button></div><div class="diag-help">Si vide, le système utilise les départs saisis dans la session.</div></div>
+      <div class="diag-field full"><label>Verbatim / signaux observés</label><textarea id="dText" placeholder="Ex : On est en sous-effectif, je souris même quand les clients m'insultent, plusieurs collègues sont déjà partis..."></textarea><div class="choice-row"><button class="choice" onclick="appendDiagText('sous-effectif en haute saison')">Sous-effectif</button><button class="choice" onclick="appendDiagText('sourire forcé face aux clients agressifs')">Sourire forcé</button><button class="choice" onclick="appendDiagText('plusieurs collègues sont partis')">Collègues partis</button><button class="choice" onclick="appendDiagText('promesse RH non tenue')">Promesse RH</button><button class="choice" onclick="appendDiagText('je cherche du sens et de la flexibilité')">Sens/flexibilité</button><button class="choice" onclick="appendDiagText('je pense partir avant la saison')">Départ court terme</button></div><div class="diag-help">Tu peux cliquer plusieurs signaux : ils seront ajoutés au verbatim.</div></div>
+    </div>
+    <div class="diag-actions"><button class="btn btn-gold" onclick="runDiagnostic()">Analyser</button><button class="btn btn-g" onclick="clearDiagnostic()">Effacer</button></div>
+    <div class="diag-result" id="diagResult"></div>
+  </div>
+</div>
+<div id="sessionPanel">
+  <div class="session-c">
+    <div class="session-top">
+      <div>
+        <div class="diag-eye">Session manager active</div>
+        <div class="session-title">Registre des profils saisis</div>
+        <div class="session-user" id="sessionUser">Utilisateur · SAMY.EFMH</div>
+      </div>
+      <div style="display:flex;gap:7px;align-items:center">
+        <button class="p-close" onclick="resetManagerSession()">↺ Réinitialiser</button>
+        <button class="diag-close-btn" onclick="toggleSessionPanel()" title="Fermer">✕</button>
+      </div>
+    </div>
+    <div class="session-mini">
+      <div class="session-metric"><div class="session-num" id="sessionCount">0</div><div class="session-lbl">Profils entrés</div></div>
+      <div class="session-metric"><div class="session-num" id="sessionDepartures">0</div><div class="session-lbl">Départs effectifs</div></div>
+      <div class="session-metric"><div class="session-num" id="sessionRisk">0</div><div class="session-lbl">Cas à risque</div></div>
+    </div>
+    <div class="turnover-box">
+      <div class="turnover-formula">Taux de rotation = départs / effectif moyen × 100</div>
+      <div class="turnover-rate" id="turnoverRate">0%</div>
+      <div class="turnover-caption" id="turnoverCaption">Ajoute un profil et précise l’effectif moyen de l’hôtel pour calculer le taux.</div>
+    </div>
+    <div class="session-list" id="sessionList"></div>
+  </div>
+</div>
+<div id="arena">
+  <div id="stage">
+    <div id="gbg"></div>
+    <canvas id="cvs"></canvas>
+
+    <!-- HALOS -->
+    <div class="rh" style="width:900px;height:900px;left:20px;top:500px;background:radial-gradient(circle,rgba(224,92,42,.07),transparent 70%)"></div>
+    <div class="rh" style="width:840px;height:840px;left:1060px;top:120px;background:radial-gradient(circle,rgba(42,184,224,.07),transparent 70%)"></div>
+    <div class="rh" style="width:720px;height:720px;left:1920px;top:560px;background:radial-gradient(circle,rgba(168,85,247,.07),transparent 70%)"></div>
+    <div class="rh" style="width:820px;height:820px;left:560px;top:1460px;background:radial-gradient(circle,rgba(34,197,94,.06),transparent 70%)"></div>
+    <div class="rh" style="width:680px;height:680px;left:1380px;top:1380px;background:radial-gradient(circle,rgba(245,158,11,.07),transparent 70%)"></div>
+    <div class="rh" style="width:1000px;height:1000px;left:2340px;top:700px;background:radial-gradient(circle,rgba(244,63,94,.06),transparent 70%)"></div>
+
+    <!-- REGION LABELS -->
+    <div class="rl" style="left:60px;top:418px"><div class="rl-ln" style="background:var(--ppm)"></div><div class="rl-tx" style="color:var(--ppm)">I · Forces Push–Pull–Mooring</div></div>
+    <div class="rl" style="left:1040px;top:62px"><div class="rl-ln" style="background:var(--lmx)"></div><div class="rl-tx" style="color:var(--lmx)">II · Échange Leader–Membre (LMX)</div></div>
+    <div class="rl" style="left:1820px;top:476px"><div class="rl-ln" style="background:var(--psy)"></div><div class="rl-tx" style="color:var(--psy)">III · Contrat Psychologique</div></div>
+    <div class="rl" style="left:500px;top:1390px"><div class="rl-ln" style="background:var(--rwd)"></div><div class="rl-tx" style="color:var(--rwd)">IV · Récompenses &amp; États Affectifs</div></div>
+    <div class="rl" style="left:1220px;top:1268px"><div class="rl-ln" style="background:var(--eng)"></div><div class="rl-tx" style="color:var(--eng)">V · Engagement Affectif</div></div>
+    <div class="rl" style="left:2320px;top:394px"><div class="rl-ln" style="background:var(--gap)"></div><div class="rl-tx" style="color:var(--gap)">VI · Laboratoire MIDDTH</div></div>
+
+    <!-- CENTRAL -->
+    <div class="n xl ctr" style="left:1448px;top:1000px;width:188px;height:188px"
+      data-eye="Variable Dépendante Centrale" data-title="Intention de Départ"
+      data-src="Mobley (1977) · Griffeth, Hom & Gaertner (2000)" data-col="#e8b84b"
+      data-body="Prédicteur cognitif immédiat du comportement de départ effectif — l'antécédent le plus direct et fiable du turnover volontaire effectif (Griffeth et al. 2000). Conceptualisée selon trois horizons temporels : court terme (6 mois), moyen terme (12 mois) et long terme (24 mois). La conversion de l'intention en comportement réel peut être modérée par des facteurs situationnels : présence effective d'alternatives, contraintes financières, événements de vie imprévus. Point de convergence absolue de l'ensemble des chaînes causales du modèle intégratif.">
+      INTENTION<br>DE DÉPART
+    </div>
+
+    <!-- BLOC I PPM -->
+    <div class="n xl ppm" style="left:210px;top:760px"
+      data-eye="Cadre Théorique I" data-title="Modèle Push–Pull–Mooring"
+      data-src="Haldorai et al. (2019) · N=304 · Hôtels États-Unis" data-col="#e05c2a"
+      data-body="Adapté des théories classiques des migrations humaines (Ravenstein 1885 ; Lee 1966) avec l'ajout fondamental du facteur Mooring par Moon (1995). Transposé au comportement organisationnel par Bansal et al. (2005). Appliqué au turnover hôtelier par Haldorai et al. (2019) sur 304 employés hôteliers américains. Trois forces en interaction : Push (répulsion de l'emploi actuel), Pull (attraction vers les alternatives), Mooring (ancrages personnels modérateurs). Contribution empirique majeure : révèle une dynamique temporelle différenciée entre facteurs push (effet immédiat) et pull (effet différé, moyen/long terme uniquement).">
+      MODÈLE<br>PPM
+    </div>
+    <div class="n md ppm" style="left:50px;top:524px" data-eye="Facteur Push · Région I" data-title="Surcharge de Travail" data-src="Poulston (2008) ; Haldorai et al. (2019)" data-col="#e05c2a" data-body="Horaires étendus, pics d'activité imprévisibles, pression constante des exigences du service client. Génère fatigue chronique, stress accumulé et épuisement professionnel progressif. Effet positif significatif sur l'intention de départ à TOUS les horizons temporels. L'un des prédicteurs push les plus robustes de la littérature hôtelière.">SURCHARGE<br>TRAVAIL</div>
+    <div class="n md ppm" style="left:50px;top:662px" data-eye="Facteur Push · Région I" data-title="Tensions Interpersonnelles" data-src="Zhao & Ghiselli (2016)" data-col="#e05c2a" data-body="Conflits avec collègues, superviseurs et clients. Amplifié par la nature émotionnellement exigeante des métiers de service en contact direct avec la clientèle. Zhao & Ghiselli (2016) établissent ce facteur comme particulièrement prégnant dans le contexte de haute densité relationnelle de l'hôtellerie. Effet direct et relativement immédiat sur l'intention de départ.">TENSIONS<br>INTERPERS.</div>
+    <div class="n md ppm" style="left:50px;top:806px" data-eye="Facteur Push · Région I" data-title="Manque de Progression de Carrière" data-src="Haldorai et al. (2019)" data-col="#e05c2a" data-body="Perspectives d'évolution limitées, plafonds de verre organisationnels, absence de trajectoires ascendantes formalisées. Particulièrement déclencheur chez les jeunes employés qualifiés des Générations Y et Z. Haldorai et al. (2019) confirment un effet positif significatif sur l'intention de départ à tous les horizons temporels.">CARRIÈRE<br>STAGNANTE</div>
+    <div class="n md ppm" style="left:50px;top:952px" data-eye="Facteur Push × Mooring · Région I" data-title="Conflit Travail–Vie Personnelle" data-src="Zhao & Ghiselli (2016) ; Haldorai et al. (2019)" data-col="#e05c2a" data-body="Horaires atypiques (soirées, week-ends, jours fériés), imprévisibilité des plannings. Rend difficile la conciliation entre exigences professionnelles et vie personnelle. Interaction clé avec le facteur mooring : plus l'implication dans la vie personnelle est élevée, plus l'effet push de ce conflit est amplifié.">CONFLIT<br>WLB</div>
+    <div class="n md ppm" style="left:320px;top:520px" data-eye="Facteur Pull · Région I" data-title="Adéquation Communautaire" data-src="Brown et al. (2015) ; Haldorai et al. (2019)" data-col="#e05c2a" data-body="Community fit : compatibilité perçue entre les valeurs personnelles et celles de l'organisation alternative. Effet significatif UNIQUEMENT à moyen et long terme — le processus cognitif d'évaluation nécessite un temps de maturation. Non significatif à court terme, ce qui distingue fondamentalement les facteurs pull des facteurs push.">COMMUNITY<br>FIT</div>
+    <div class="n md ppm" style="left:320px;top:640px" data-eye="Facteur Pull · Région I" data-title="Opportunités de Voyage" data-src="Haldorai et al. (2019)" data-col="#e05c2a" data-body="Mobilité géographique, possibilités d'expatriation, opportunités dans les chaînes hôtelières internationales. Facteur pull spécifique au secteur. Effet sur l'intention de départ uniquement à moyen et long terme, reflétant la nécessité d'un processus délibératif avant d'envisager un départ.">OPPORT.<br>VOYAGE</div>
+    <div class="n md ppm" style="left:320px;top:760px" data-eye="Facteur Pull · Région I" data-title="Statut Social Perçu" data-src="Haldorai et al. (2019)" data-col="#e05c2a" data-body="Prestige associé à certains établissements ou fonctions dans des organisations alternatives. Recherche d'amélioration du statut social et professionnel. Haldorai et al. (2019) confirment un effet différé significatif, inexistant à court terme mais présent à moyen et long terme.">STATUT<br>SOCIAL</div>
+    <div class="n lg ppm" style="left:190px;top:1110px" data-eye="Facteur Mooring · Région I" data-title="Implication dans la Vie Personnelle" data-src="Moon (1995) ; Haldorai et al. (2019)" data-col="#e05c2a" data-body="Enracinement dans la situation personnelle actuelle : responsabilités familiales, propriété immobilière, liens sociaux locaux. Modère la relation entre le conflit travail-vie personnelle et l'intention de départ. Plus l'implication est forte, plus l'effet push du conflit WLB est amplifié — résultat contre-intuitif mais robuste.">MOORING<br>IMPLICATION<br>PERSO.</div>
+    <div class="n lg ppm" style="left:230px;top:1282px" data-eye="Choc Exogène · Contexte France" data-title="COVID-19 : Révélateur Systémique" data-src="Jung et al. (2021) ; Dolasinski & Roberts" data-col="#e05c2a" data-body="Choc exogène majeur ayant révélé et amplifié les fragilités structurelles préexistantes du secteur hôtelier. En France : dispositif de chômage partiel comme amortisseur social. Phase post-COVID : pénurie structurelle de main-d'œuvre, reconversions accélérées, remise en question des conditions de travail.">COVID-19<br>CONTEXTE<br>HÔTELIER</div>
+    <div class="n sm ppm" style="left:96px;top:1388px" data-eye="Variable Contextuelle" data-title="Insécurité de l'Emploi" data-src="De Witte (1999) ; Jung et al. (2021)" data-col="#e05c2a" data-body="Peur subjective de perdre son emploi (De Witte 1999). Jung et al. (2021) sur hôtels de luxe en Corée du Sud pendant la pandémie : l'insécurité perçue épuise les ressources → diminution de l'engagement → augmentation de l'intention de départ. La Génération Y est particulièrement sensible.">INSÉCURITÉ<br>EMPLOI</div>
+
+    <!-- BLOC II LMX -->
+    <div class="n xl lmx" style="left:1212px;top:310px"
+      data-eye="Cadre Théorique II" data-title="Théorie LMX — Échange Leader–Membre"
+      data-src="Graen (1976) ; Graen & Uhl-Bien (1995) ; Gerstner & Day (1997)" data-col="#2ab8e0"
+      data-body="Rupture épistémologique avec le paradigme du leadership de style moyen. Graen (1976) démontre que les leaders travaillent différemment avec différents membres. Continuum relationnel : Strangers → Acquaintances → Partners. Méta-analyses Gerstner & Day (1997) et Dulebohn et al. (2012) confirment les effets sur satisfaction, engagement et rétention.">
+      THÉORIE<br>LMX
+    </div>
+    <div class="n md lmx" style="left:1006px;top:180px" data-eye="Antécédent Distal · Région II" data-title="Leadership Transformationnel" data-src="Bass & Avolio (2000) ; Chen & Wu (2017)" data-col="#2ab8e0" data-body="Vision inspirante, stimulation intellectuelle, considération individualisée. Corrélation avec la qualité LMX : r=.71. Chen & Wu (2017) : antécédent DISTAL de l'intention de départ — effet entièrement médiatisé séquentiellement par LMX puis par la rupture du contrat psychologique.">LEADERSHIP<br>TRANSFOR-<br>MATIONNEL</div>
+    <div class="n md lmx" style="left:1162px;top:116px" data-eye="Variable Médiatrice Clé · Région II" data-title="Qualité LMX (Échelle LMX-7)" data-src="Graen & Uhl-Bien (1995) ; Liden & Maslyn (1998)" data-col="#2ab8e0" data-body="Dimensions : confiance, respect et obligation mutuels. LMX-7 (unidimensionnel) et LMX-MDM (multidimensionnel : Affect, Loyauté, Contribution, Respect). La qualité LMX réduit la perception de rupture du contrat psychologique. Prédit directement l'intention de départ au-delà de la satisfaction au travail.">QUALITÉ<br>LMX-7</div>
+    <div class="n md lmx" style="left:1440px;top:148px" data-eye="Extension Théorique · Région II" data-title="LMX-USA : Coaching d'Alliances Stratégiques" data-src="Graen (2012, 2017)" data-col="#2ab8e0" data-body="Unique Strategic Alliances : charisme redéfini comme résultat d'alliances interpersonnelles construites. Équipe complète = N(N-1)/2 partenariats. Études terrain : +50% de performance après 6 mois de coaching. Application directe à l'hôtellerie : réduction du roulement via la qualité des alliances intra-équipe.">LMX-USA<br>COACHING</div>
+    <div class="n sm lmx" style="left:1218px;top:200px" data-eye="Niveau Équipe · Région II" data-title="Différenciation LMX" data-src="Henderson et al. (2008) ; Hooper & Martin (2008)" data-col="#2ab8e0" data-body="Variance des qualités LMX au sein d'une même équipe. Forte différenciation → perceptions d'injustice distributive pour les membres out-group → ressentiment → comportements de retrait → départ.">DIFFÉREN-<br>CIATION<br>LMX</div>
+    <div class="n sm lmx" style="left:1036px;top:394px" data-eye="Précurseur Historique · Région II" data-title="Lien Vertical Dyadique (VDL)" data-src="Dansereau, Graen & Haga (1975)" data-col="#2ab8e0" data-body="Première conceptualisation de la différenciation relationnelle leader-subordonné. Dichotomie in-group (confiance, latitude décisionnelle) / out-group (contrat formel strict). Fondation empirique de l'ensemble de la théorie LMX.">VDL<br>DYADIQUE</div>
+    <div class="n sm lmx" style="left:902px;top:798px" data-eye="Médiateur LMX · Région II" data-title="Support Organisationnel Perçu (POS)" data-src="Wayne, Shore & Liden (1997)" data-col="#2ab8e0" data-body="LMX élevé → POS élevé. Les individus généralisent leurs expériences relationnelles avec leur superviseur à l'organisation entière. POS médiatise partiellement les effets de LMX sur l'engagement affectif et l'intention de départ.">POS<br>SUPPORT</div>
+
+    <!-- BLOC III PSY -->
+    <div class="n xl psy" style="left:1912px;top:694px"
+      data-eye="Cadre Théorique III" data-title="Théorie du Contrat Psychologique"
+      data-src="Rousseau (1989) ; Chen & Wu (2017) · N=290 · Hôtels Taiwan" data-col="#a855f7"
+      data-body="Croyances de l'employé concernant les obligations mutuelles entre lui-même et son employeur (Rousseau 1989). Dépasse le contrat formel : inclut promesses implicites relatives à la sécurité d'emploi, aux opportunités de développement, à la reconnaissance et au traitement équitable. Chen & Wu (2017) démontrent une médiation séquentielle complète : Leadership transformationnel → LMX → Rupture du CP → Intention de départ.">
+      CONTRAT<br>PSYCHO-<br>LOGIQUE
+    </div>
+    <div class="n md psy" style="left:2092px;top:542px" data-eye="Déclencheur Proximal · Région III" data-title="Rupture du Contrat Psychologique" data-src="Morrison & Robinson (1997) ; Chen & Wu (2017)" data-col="#a855f7" data-body="Survient lorsque l'employé perçoit que l'organisation a failli à ses obligations implicites. Provoque un sentiment de trahison et de déséquilibre. Effet positif significatif et direct sur l'intention de départ.">RUPTURE<br>CONTRAT PSY.</div>
+    <div class="n md psy" style="left:1760px;top:524px" data-eye="Nuance Conceptuelle · Région III" data-title="Rupture vs Violation" data-src="Morrison & Robinson (1997)" data-col="#a855f7" data-body="Rupture = perception cognitive que les promesses n'ont pas été tenues. Violation = réaction émotionnelle intense : trahison, outrage moral. La violation produit une intention de départ considérablement plus forte et plus rapide que la simple rupture.">RUPTURE<br>vs<br>VIOLATION</div>
+    <div class="n sm psy" style="left:2222px;top:776px" data-eye="Mécanisme Central · Région III" data-title="Réciprocité Perçue" data-src="Blau (1964) — Théorie de l'Échange Social" data-col="#a855f7" data-body="Les relations LMX de haute qualité créent des obligations de réciprocité perçues. Le membre ressent qu'il est redevable envers le leader → loyauté accrue → réduction de l'intention de départ car le départ serait vécu comme une trahison de la relation construite.">RÉCI-<br>PROCITÉ</div>
+    <div class="n sm psy" style="left:1966px;top:950px" data-eye="Médiateur · Région III" data-title="Justice Organisationnelle" data-src="Erdogan & Liden (2002)" data-col="#a855f7" data-body="LMX corrélé avec justice procédurale (ρ=.57) et interactionnelle (ρ=.74). Erdogan & Liden (2002) : la justice médiatise partiellement les effets de LMX. Employés bénéficiant d'un LMX élevé perçoivent les processus comme plus justes → réduction des perceptions de rupture du contrat.">JUSTICE<br>ORGA.</div>
+
+    <!-- BLOC IV RÉCOMPENSES -->
+    <div class="n xl rwd" style="left:762px;top:1554px"
+      data-eye="Cadre Théorique IV" data-title="Systèmes de Récompenses Organisationnelles"
+      data-src="Koo et al. (2019) · N=336 · Hôtels Corée du Sud" data-col="#22c55e"
+      data-body="Distinction fondamentale entre récompenses émotionnelles (intangibles) et matérielles (tangibles). Double médiation parallèle vers l'intention de départ : (1) chemin positif via l'augmentation de la satisfaction, (2) chemin négatif via la réduction du burnout. Une stratégie de rétention ne peut se limiter aux seules récompenses matérielles.">
+      SYSTÈMES<br>DE<br>RÉCOMPENSES
+    </div>
+    <div class="n md rwd" style="left:590px;top:1482px" data-eye="Variable Indépendante · Région IV" data-title="Récompenses Émotionnelles" data-src="Koo et al. (2019)" data-col="#22c55e" data-body="Gratifications intangibles : reconnaissance authentique, autonomie, sentiment d'accomplissement, soutien émotionnel. Satisfont les besoins d'estime et d'autodétermination (SDT, Deci & Ryan 1985). Réduisent spécifiquement le burnout émotionnel et la dépersonnalisation.">RÉCOMP.<br>ÉMOTIONN.</div>
+    <div class="n md rwd" style="left:590px;top:1662px" data-eye="Variable Indépendante · Région IV" data-title="Récompenses Matérielles" data-src="Koo et al. (2019)" data-col="#22c55e" data-body="Gratifications tangibles : rémunération compétitive, primes, promotions, avantages sociaux. Répondent aux besoins économiques et de sécurité matérielle. Signalent à l'employé sa valeur reconnue par l'organisation.">RÉCOMP.<br>MATÉRIELLES</div>
+    <div class="n md rwd" style="left:976px;top:1482px" data-eye="Médiateur Positif · Région IV" data-title="Satisfaction au Travail" data-src="Koo et al. (2019) ; Cohen (1991)" data-col="#22c55e" data-body="État affectif positif global envers l'emploi. Premier chemin médiateur : Récompenses → Satisfaction ↑ → Engagement ↑ → Intention de départ ↓. Cohen (1991) : l'effet est considérablement plus fort en début de carrière.">SATISFACTION<br>TRAVAIL</div>
+    <div class="n md rwd" style="left:976px;top:1662px" data-eye="Médiateur Négatif · Région IV" data-title="Épuisement Professionnel (Burnout)" data-src="Koo et al. (2019) ; Jung et al. (2021)" data-col="#22c55e" data-body="Fatigue émotionnelle, cynisme, réduction du sentiment d'accomplissement. Second chemin médiateur : Récompenses → Burnout ↓ → Engagement ↑ → Intention de départ ↓. Jung et al. (2021) : l'insécurité amplifie le burnout. Les récompenses, en le réduisant, préviennent le désengagement.">BURNOUT<br>ÉPUISEMENT</div>
+
+    <!-- BLOC V ENGAGEMENT -->
+    <div class="n xl eng" style="left:1524px;top:1436px"
+      data-eye="Cadre Théorique V" data-title="Engagement Organisationnel Affectif"
+      data-src="Guzeller & Celiker (2020) · Méta-analyse · N=4047" data-col="#f59e0b"
+      data-body="Attachement émotionnel à l'organisation, identification avec ses valeurs et implication dans ses activités (Allen & Meyer 1990). Méta-analyse de Guzeller & Celiker (2020) : 13 études, N=4047 participants. Relation négative modérée et consistante entre engagement affectif et intention de départ. Variable nodale : médiateur ET prédicteur direct robuste.">
+      ENGAGEMENT<br>AFFECTIF
+    </div>
+    <div class="n md eng" style="left:1318px;top:1340px" data-eye="Dimensions Complémentaires · Région V" data-title="Engagement Normatif & Continu" data-src="Allen & Meyer (1990) ; Meyer et al. (2002)" data-col="#f59e0b" data-body="Normatif : obligation morale de rester. Continu : calcul des coûts du départ. Méta-analyse Meyer et al. (2002) : parmi les trois composantes, l'affectif présente la relation la plus forte avec l'intention de départ.">ENGAGE.<br>NORMATIF<br>& CONTINU</div>
+    <div class="n md eng" style="left:1738px;top:1340px" data-eye="Mécanisme · Région V" data-title="Identification Organisationnelle" data-src="Mécanisme central de l'engagement affectif" data-col="#f59e0b" data-body="Alignement perçu entre les valeurs personnelles et celles de l'organisation. Sentiment d'appartenance et fierté d'être membre. Ce mécanisme réduit significativement l'attractivité des alternatives externes, même en présence de conditions difficiles.">IDENTIF.<br>ORGANIS.</div>
+
+    <!-- BLOC VI LACUNES -->
+    <div class="n lg mid" style="left:2350px;top:508px" data-code="MID_TEMPORALITÉ" data-eye="Laboratoire MIDDTH · Code émergent" data-title="MID_TEMPORALITÉ — Temporalité dynamique" data-src="Gap identifié — Contribution originale" data-col="#f43f5e" data-body="LACUNE : Aucune théorie ne modélise l'évolution temporelle des mécanismes de façon intégrée. Le PPM distingue CT/MT/LT uniquement pour les facteurs Pull. LMX et Contrat Psychologique ignorent totalement la dimension temporelle. → MIDDTH intègre une temporalité explicite et différenciée.">MID_TEMPORALITÉ<br>Temporalité<br>Dynamique</div>
+    <div class="n lg mid" style="left:2550px;top:766px" data-code="MID_GEN_YZ" data-eye="Laboratoire MIDDTH · Code émergent" data-title="MID_GEN_YZ — Différences générationnelles Y/Z" data-src="Gap identifié — Jung et al. (2021)" data-col="#f43f5e" data-body="LACUNE : Les théories ignorent les différences générationnelles (Gen Y/Z) comme variables modératrices formelles. Attentes renouvelées : sens au travail, flexibilité, engagement RSE, management participatif. → Opportunité théorique majeure non exploitée dans la littérature existante.">MID_GEN_YZ<br>Générations<br>Y/Z</div>
+    <div class="n lg mid" style="left:2346px;top:1062px" data-code="MID_TE_SURFACE" data-eye="Laboratoire MIDDTH · Code émergent" data-title="MID_TE_SURFACE — Travail émotionnel de surface" data-src="Gap identifié — Hochschild (1983)" data-col="#f43f5e" data-body="LACUNE : Le travail émotionnel (Hochschild 1983) est absent de tous les modèles malgré son caractère central dans les métiers d'accueil. La gestion permanente des émotions constitue une variable médiatrice essentielle entre conditions de travail et burnout.">MID_TE_SURFACE<br>Travail émotionnel<br>de surface</div>
+    <div class="n lg mid" style="left:2552px;top:1326px" data-code="MID_CONTAGION" data-eye="Laboratoire MIDDTH · Code émergent" data-title="MID_CONTAGION — Contagion émotionnelle et départs en cascade" data-src="Gap identifié — Hatfield et al. (1993)" data-col="#f43f5e" data-body="LACUNE : Toutes les théories opèrent exclusivement au niveau individuel. La contagion émotionnelle et les effets de turnover en cascade au niveau équipe sont absents. Fait bien documenté mais non formalisé : observer le départ répété de collègues augmente sa propre intention de départ.">MID_CONTAGION<br>Contagion<br>collective</div>
+    <div class="n lg mid" style="left:2280px;top:1604px" data-code="MID_FOSSÉ_RH" data-eye="Laboratoire MIDDTH · Code émergent" data-title="MID_FOSSÉ_RH — Fossé théorie / pratiques RH" data-src="Gap identifié — Contribution managériale" data-col="#f43f5e" data-body="LACUNE : Le rôle des pratiques RH formelles (onboarding, entretiens de suivi, GPEC, plans de développement) comme modérateurs est totalement absent. Fossé structurel critique entre la recherche académique et la pratique managériale quotidienne.">MID_FOSSÉ_RH<br>Traduction<br>RH</div>
+
+
+    <!-- COUCHE CODEBOOK / PROFILS / CONTRIBUTIVE -->
+    <div class="code" style="left:520px;top:512px" data-code="PUSH_SURCHARGE">PUSH_SURCHARGE</div>
+    <div class="code" style="left:2112px;top:650px" data-code="CP_RUPTURE">CP_RUPTURE</div>
+    <div class="code" style="left:2518px;top:650px" data-code="MID_TEMPORALITÉ">MID_TEMPORALITÉ</div>
+    <div class="code" style="left:2716px;top:910px" data-code="MID_GEN_YZ">MID_GEN_YZ</div>
+    <div class="code" style="left:2510px;top:1214px" data-code="MID_TE_SURFACE">MID_TE_SURFACE</div>
+    <div class="code" style="left:2724px;top:1475px" data-code="MID_CONTAGION">MID_CONTAGION</div>
+    <div class="code" style="left:2440px;top:1758px" data-code="MID_FOSSÉ_RH">MID_FOSSÉ_RH</div>
+    <div class="prof" style="left:2248px;top:1168px" data-profile="E01">E01</div><div class="prof" style="left:2320px;top:1218px" data-profile="E02">E02</div><div class="prof" style="left:2390px;top:1286px" data-profile="E03">E03</div><div class="prof" style="left:2472px;top:1232px" data-profile="E04">E04</div><div class="prof" style="left:2548px;top:1308px" data-profile="E05">E05</div><div class="prof" style="left:2638px;top:1198px" data-profile="E06">E06</div><div class="prof" style="left:2726px;top:1350px" data-profile="E07">E07</div><div class="prof" style="left:2812px;top:1430px" data-profile="E08">E08</div><div class="prof" style="left:2900px;top:1530px" data-profile="E09">E09</div><div class="prof" style="left:2684px;top:1048px" data-profile="E10">E10</div><div class="prof" style="left:2760px;top:884px" data-profile="E11">E11</div><div class="prof" style="left:2638px;top:724px" data-profile="E12">E12</div><div class="prof" style="left:2478px;top:590px" data-profile="E13">E13</div><div class="prof" style="left:2260px;top:1376px" data-profile="E14">E14</div><div class="prof" style="left:2242px;top:1714px" data-profile="E15">E15</div><div class="prof" style="left:2422px;top:1468px" data-profile="E16">E16</div>
+    <div class="contrib" style="left:3160px;top:1214px"><div class="ct">MODÈLE OUVERT · CONTRIBUTIF</div><div class="cb">Le MIDDTH fonctionne comme une plateforme de travail collectif : chaque nouveau profil saisi par un manager devient une observation contributive. Plus les profils s'accumulent, plus les patterns de codes, de lacunes et de trajectoires de départ peuvent être affinés, comparés et appris par le modèle.</div></div>
+    <!-- NOUVELLE THÉORIE -->
+    <div class="n nw" style="left:2870px;top:952px;width:240px;height:240px;text-align:center"
+      data-eye="Synthèse — Proposition Théorique Originale"
+      data-title="MIDDTH — Modèle Intégratif Dynamique des Déterminants du Turnover Hôtelier"
+      data-src="Proposition originale · Samy Mohamed Ambes" data-col="#e8b84b"
+      data-body="Modèle de synthèse émergent des lacunes identifiées. Le MIDDTH intègre cinq innovations majeures : (1) Temporalité explicite et différenciée des mécanismes causaux ; (2) Variables générationnelles Gen Y/Z comme modérateurs formels ; (3) Travail émotionnel (Hochschild 1983) comme variable médiatrice centrale ; (4) Architecture multi-niveaux : individuel, équipe et organisation — intégrant la contagion émotionnelle ; (5) Pratiques RH formelles comme variables intervenantes mesurables et actionnables. Dépasse la fragmentation des théories existantes en un cadre systémique, cohérent et directement applicable à l'industrie hôtelière contemporaine post-COVID.">
+      MIDDTH<br><br>★ Cœur<br>émergent
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div id="ftr">
+  <div class="leg">
+    <div class="li"><div class="ld" style="background:var(--ppm)"></div><span class="ll">PPM / Contexte</span></div>
+    <div class="li"><div class="ld" style="background:var(--lmx)"></div><span class="ll">LMX</span></div>
+    <div class="li"><div class="ld" style="background:var(--psy)"></div><span class="ll">Contrat Psychologique</span></div>
+    <div class="li"><div class="ld" style="background:var(--rwd)"></div><span class="ll">Récompenses</span></div>
+    <div class="li"><div class="ld" style="background:var(--eng)"></div><span class="ll">Engagement Affectif</span></div>
+    <div class="li"><div class="lr" style="border-color:var(--gap)"></div><span class="ll">Construits MID_</span></div>
+    <div class="li"><div class="lr" style="border-color:var(--gold)"></div><span class="ll">MIDDTH</span></div>
+    <div style="width:1px;height:18px;background:var(--border);margin:0 4px"></div>
+    <span class="ll" style="color:rgba(232,184,75,.5)">© Samy Mohamed Ambes</span>
+  </div>
+  <div class="zc">
+    <button class="zb" onclick="doZoom(-0.12)">−</button>
+    <span id="zpct">40%</span>
+    <button class="zb" onclick="doZoom(0.12)">+</button>
+  </div>
+</div>
+
+<script>
+var mode='theorique';
+var CODEBOOK={
+  'PUSH_SURCHARGE':{type:'Déductif',origin:'PPM · Haldorai et al. (2019)',keywords:['trop','débordé','sous-effectif','impossible de tenir'],gap:'L#1',profiles:['E01','E02','E03','E14'],verbatim:'« Les week-ends de saison haute, on est trois pour faire le travail de six. »',relations:'Surcharge chronique → épuisement → intention de départ à court terme',mediators:'Burnout, satisfaction au travail',hr:'Mesurer la surcharge par période saisonnière et non comme une moyenne annuelle.',mgmt:'Traiter les pics de charge comme des déclencheurs temporels du départ, surtout avant et pendant la haute saison.'},
+  'CP_RUPTURE':{type:'Déductif',origin:'Contrat psychologique · Chen et Wu (2017)',keywords:['promesse non tenue','on m’avait dit','finalement non','déçu'],gap:'L#5',profiles:['E03','E05','E08','E11','E14'],verbatim:'« La formation promise à l’embauche, je l’attends encore deux ans après. »',relations:'Promesse RH non tenue → rupture du contrat psychologique → violation émotionnelle → intention de départ',mediators:'Justice organisationnelle, violation, engagement affectif',hr:'Tracer les promesses faites au recrutement et vérifier leur réalisation.',mgmt:'Transformer les annonces RH en preuves concrètes visibles dans le service.'},
+  'MID_TE_SURFACE':{type:'Inductif',origin:'MIDDTH · Travail émotionnel hôtelier',keywords:['je fais semblant','sourire de façade','avaler','masque','client agressif'],gap:'L#3',profiles:['E01','E02','E04','E10','E14','E16'],verbatim:'« Le client m’insulte et je dois sourire et rester poli. À la longue, ça use vraiment. »',relations:'Contact client intense → travail émotionnel de surface → burnout → intention de départ',mediators:'Burnout, satisfaction, engagement affectif',hr:'Intégrer le travail émotionnel dans les diagnostics RH et les entretiens de suivi.',mgmt:'Reconnaître la charge invisible du sourire imposé et protéger les employés face aux incivilités clients.'},
+  'MID_CONTAGION':{type:'Inductif',origin:'MIDDTH · Dynamique collective d’équipe',keywords:['collègues partis','départs en cascade','tout le monde s’en va','ça donne envie'],gap:'L#4',profiles:['E04','E07','E08','E10','E13','E16'],verbatim:'« Quand trois collègues sont partis en deux mois, je me suis demandé pourquoi je resterais, moi. »',relations:'Départs successifs observés → légitimation du départ → contagion collective → intention de départ',mediators:'Climat d’équipe, charge redistribuée, identification au groupe',hr:'Suivre les clusters de départs par équipe et par saison.',mgmt:'Lire chaque départ visible comme un signal collectif, pas seulement comme une vacance de poste.'},
+  'MID_GEN_YZ':{type:'Inductif-déductif',origin:'MIDDTH · Générations Y/Z dans l’hôtellerie',keywords:['sens','flexibilité','valeurs','authenticité','équilibre'],gap:'L#2',profiles:['E01','E02','E04','E06','E10','E11','E12','E14'],verbatim:'« Je ne veux pas juste un salaire, je veux que ce que je fais ait un sens. »',relations:'Attentes générationnelles non reconnues → désillusion → désengagement → intention de départ',mediators:'Satisfaction, identification organisationnelle, justice perçue',hr:'Adapter les parcours, le feedback et la flexibilité aux attentes des employés de première ligne Y/Z.',mgmt:'Passer d’un management de disponibilité à un management de contribution et de cohérence.'},
+  'MID_FOSSÉ_RH':{type:'Axial',origin:'MIDDTH · Écart discours RH / réalité terrain',keywords:['charte affichée','valeurs','livret d’accueil','formation promise','rien ne change'],gap:'L#5',profiles:['E03','E05','E08','E09','E11','E12','E13','E15'],verbatim:'« On affiche des valeurs partout, mais dans le service personne n’a le temps de les appliquer. »',relations:'Discours RH affiché → écart vécu → rupture du contrat psychologique → intention de départ',mediators:'Contrat psychologique, justice organisationnelle, engagement affectif',hr:'Comparer systématiquement le discours institutionnel avec les récits des employés de terrain.',mgmt:'Réduire l’écart entre politique groupe et marges de manœuvre opérationnelles.'},
+  'MID_TEMPORALITÉ':{type:'Théorique intégratif',origin:'MIDDTH · Temporalité de l’intention de départ',keywords:['avant l’été','dans six mois','après la saison','je tiens jusqu’à'],gap:'L#1',profiles:['E01','E02','E03','E05','E06','E07','E14','E15'],verbatim:'« Si ça continue comme ça, je pars avant l’été. »',relations:'Irritants accumulés + fenêtre saisonnière → horizon de départ court, moyen ou long terme',mediators:'Burnout, opportunités perçues, ancrage personnel',hr:'Mesurer les intentions de départ à 30, 90, 180 jours et après saison.',mgmt:'Comprendre le départ comme une trajectoire située dans les rythmes de l’hôtellerie.'}
+};
+var PROFILES={
+  E01:{role:'Réceptionniste Gén. Z',place:'Hôtel de chaîne 3 étoiles',context:'Moins de deux ans d’ancienneté, recherche de sens, progression bloquée et horizon de départ court.',codes:['PUSH_SURCHARGE','MID_GEN_YZ','MID_TEMPORALITÉ','MID_TE_SURFACE'],lacunes:'L#1 ● · L#2 ● · L#3 ● · L#4 ○ · L#5 ○'},
+  E02:{role:'Réceptionniste Gén. Y, famille',place:'Hôtel urbain',context:'Arbitrage entre horaires atypiques, vie familiale et équilibre durable.',codes:['MID_TEMPORALITÉ','MID_GEN_YZ','MID_TE_SURFACE'],lacunes:'L#1 ● · L#2 ◑ · L#3 ● · L#4 ○ · L#5 ○'},
+  E03:{role:'Femme de chambre',place:'Établissement économique',context:'Charge physique, invisibilité du travail et écart entre promesses RH et réalité quotidienne.',codes:['PUSH_SURCHARGE','MID_TEMPORALITÉ','CP_RUPTURE','MID_FOSSÉ_RH'],lacunes:'L#1 ● · L#2 ○ · L#3 ◑ · L#4 ○ · L#5 ●'},
+  E04:{role:'Serveur saisonnier',place:'Resort 4 étoiles',context:'Pics de saison, sourire forcé, contrats courts et départs visibles en fin de saison.',codes:['MID_TE_SURFACE','MID_CONTAGION','MID_GEN_YZ'],lacunes:'L#1 ○ · L#2 ● · L#3 ● · L#4 ● · L#5 ○'},
+  E05:{role:'Concierge palace',place:'Palace',context:'Exigence de service premium et promesses de développement parfois non traduites en actes.',codes:['MID_TEMPORALITÉ','CP_RUPTURE','MID_FOSSÉ_RH'],lacunes:'L#1 ● · L#2 ○ · L#3 ◑ · L#4 ○ · L#5 ●'},
+  E06:{role:'Agent réservation',place:'Départ prévu à un an',context:'Projection temporelle claire et attentes générationnelles de mobilité.',codes:['MID_TEMPORALITÉ','MID_GEN_YZ'],lacunes:'L#1 ● · L#2 ● · L#3 ○ · L#4 ○ · L#5 ○'},
+  E07:{role:'Gouvernante, départ + retour',place:'Hôtel haut de gamme',context:'Lecture rétrospective de la contagion et des conditions qui rendent possible un retour.',codes:['MID_TEMPORALITÉ','MID_CONTAGION'],lacunes:'L#1 ● · L#2 ○ · L#3 ○ · L#4 ● · L#5 ○'},
+  E08:{role:'Chef de réception, manager',place:'Front office',context:'Point de vue managérial sur les départs d’équipe et l’application réelle des politiques RH.',codes:['MID_CONTAGION','MID_FOSSÉ_RH','CP_RUPTURE'],lacunes:'L#1 ○ · L#2 ○ · L#3 ○ · L#4 ● · L#5 ●'},
+  E09:{role:'Directeur hébergement',place:'Établissement hôtelier',context:'Vision stratégique des contraintes opérationnelles, de la pénurie et du fossé RH.',codes:['MID_FOSSÉ_RH','MID_CONTAGION'],lacunes:'L#1 ○ · L#2 ○ · L#3 ○ · L#4 ◑ · L#5 ●'},
+  E10:{role:'Superviseur F&B',place:'Paire analytique avec E04',context:'Comparaison hiérarchique avec le serveur saisonnier pour tester la qualité LMX perçue.',codes:['MID_CONTAGION','MID_TE_SURFACE','MID_GEN_YZ'],lacunes:'L#1 ○ · L#2 ● · L#3 ◑ · L#4 ● · L#5 ○'},
+  E11:{role:'DRH groupe hôtelier',place:'Cinq établissements',context:'Discours institutionnel RH à comparer aux récits E01, E03 ou E14.',codes:['MID_FOSSÉ_RH','MID_GEN_YZ','CP_RUPTURE'],lacunes:'L#1 ○ · L#2 ● · L#3 ○ · L#4 ○ · L#5 ●'},
+  E12:{role:'Chargée recrutement',place:'Groupe hôtelier',context:'Interface entre promesses d’embauche, attentes Y/Z et réalité d’intégration.',codes:['MID_FOSSÉ_RH','MID_GEN_YZ'],lacunes:'L#1 ○ · L#2 ● · L#3 ○ · L#4 ○ · L#5 ●'},
+  E13:{role:'Consultant RH externe',place:'Multi-établissements',context:'Regard transversal sur les cinq lacunes et les écarts récurrents entre discours et pratiques.',codes:['MID_FOSSÉ_RH','MID_CONTAGION'],lacunes:'L#1 ◑ · L#2 ◑ · L#3 ◑ · L#4 ◑ · L#5 ●'},
+  E14:{role:'Ex-employé, départ effectif',place:'Sortie récente de l’hôtellerie',context:'Cas extrême du basculement : ce qui transforme l’intention de départ en départ réel.',codes:['CP_RUPTURE','MID_TEMPORALITÉ','MID_TE_SURFACE','MID_GEN_YZ'],lacunes:'L#1 ● · L#2 ● · L#3 ● · L#4 ○ · L#5 ○'},
+  E15:{role:'Gén. X, 15 ans, sans intention',place:'Même établissement',context:'Cas opposé du modèle : ancrage, engagement affectif et facteurs de rétention durable.',codes:['MID_TEMPORALITÉ','MID_FOSSÉ_RH'],lacunes:'L#1 ● · L#2 ○ · L#3 ○ · L#4 ○ · L#5 ◑'},
+  E16:{role:'Night auditor isolé',place:'Hôtel urbain',context:'Isolement de nuit, charge émotionnelle silencieuse et contagion informationnelle indirecte.',codes:['MID_TE_SURFACE','MID_CONTAGION'],lacunes:'L#1 ○ · L#2 ○ · L#3 ● · L#4 ● · L#5 ○'}
+};
+function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function tags(arr){return (arr||[]).map(function(x){return '<span class="p-tag">'+esc(x)+'</span>';}).join('');}
+function codePanel(code){var c=CODEBOOK[code];if(!c)return '';return '<div class="p-grid"><div class="p-sec"><div class="p-lbl">Origine théorique</div><div class="p-val">'+esc(c.origin)+'</div></div><div class="p-sec"><div class="p-lbl">Type de code</div><div class="p-val">'+esc(c.type)+'</div></div><div class="p-sec"><div class="p-lbl">Mots-clés</div><div class="p-tags">'+tags(c.keywords)+'</div></div><div class="p-sec"><div class="p-lbl">Profils liés</div><div class="p-tags">'+tags(c.profiles)+'</div></div><div class="p-sec"><div class="p-lbl">Verbatim terrain simulé</div><div class="quote">'+esc(c.verbatim)+'</div></div><div class="p-sec"><div class="p-lbl">Lacune ciblée</div><div class="p-val">'+esc(c.gap)+'</div></div><div class="p-sec"><div class="p-lbl">Relations causales</div><div class="p-val">'+esc(c.relations)+'</div></div><div class="p-sec"><div class="p-lbl">Variables médiatrices</div><div class="p-val">'+esc(c.mediators)+'</div></div><div class="p-sec"><div class="p-lbl">Implications RH</div><div class="p-val">'+esc(c.hr)+'</div></div><div class="p-sec"><div class="p-lbl">Implications managériales</div><div class="p-val">'+esc(c.mgmt)+'</div></div></div>';}
+function profileMetaPanel(id){
+  var f=PROFILE_FEATURES[id];
+  if(!f)return '';
+  return '<div class="p-sec"><div class="p-lbl">Variables du profil prototype</div><div class="p-val"><strong>Âge :</strong> '+esc(f.age)+' · <strong>Génération :</strong> '+esc(f.gen)+'<br><strong>Poste :</strong> '+esc(f.post)+'<br><strong>Contrat :</strong> '+esc(f.contract)+' · <strong>Ancienneté :</strong> '+esc(f.seniority)+'<br><strong>Éducation :</strong> '+esc(f.education)+'<br><strong>Établissement :</strong> '+esc(f.hotel)+'</div></div><div class="p-sec"><div class="p-lbl">Signaux dominants</div><div class="p-val">'+esc(f.signals)+'</div></div>';
+}function profileLinkSummary(id){
+  var p=PROFILES[id];
+  if(!p)return '';
+  var html='<div class="link-list">';
+  for(var i=0;i<(p.codes||[]).length;i++){
+    var code=p.codes[i],c=CODEBOOK[code];
+    if(!c)continue;
+    html+='<div class="link-item"><div class="li-code">'+esc(code)+'<br>'+esc(c.gap)+'</div><div class="li-map">'+esc(id)+' → '+esc(code)+' → '+esc(c.gap)+' → '+esc(c.origin)+' → '+esc(c.mediators)+' → Intention de départ</div></div>';
+  }
+  return html+'</div>';
+}
+function profileLinks(id){
+  var p=PROFILES[id];
+  if(!p)return '';
+  var html='';
+  for(var i=0;i<(p.codes||[]).length;i++){
+    var code=p.codes[i],c=CODEBOOK[code];
+    if(!c)continue;
+    html+='<div class="p-link"><div class="lk-code">'+esc(id)+' → '+esc(code)+' → '+esc(c.gap)+'</div><div class="lk-line"><strong>Origine :</strong> '+esc(c.origin)+'</div><div class="lk-line"><strong>Relation :</strong> '+esc(c.relations)+'</div><div class="lk-line"><strong>Médiateurs :</strong> '+esc(c.mediators)+'</div><div class="lk-verbatim">'+esc(c.verbatim)+'</div></div>';
+  }
+  return html;
+}
+function profilePanel(id){
+  var p=PROFILES[id];
+  if(!p)return '';
+  return '<div class="p-grid"><div class="p-sec"><div class="p-lbl">Profil terrain</div><div class="p-val">'+esc(p.role)+' · '+esc(p.place)+'</div></div><div class="p-sec"><div class="p-lbl">Contexte d’activation</div><div class="p-val">'+esc(p.context)+'</div></div>'+profileMetaPanel(id)+'<div class="p-sec"><div class="p-lbl">Codes activés</div><div class="p-tags">'+tags(p.codes)+'</div></div><div class="p-sec"><div class="p-lbl">Couverture des lacunes</div><div class="p-val">'+esc(p.lacunes)+'</div></div><div class="p-sec"><div class="p-lbl">Liens activés sur la carte</div><div class="p-val">Lecture rapide des nœuds allumés lorsque ce profil est sélectionné.</div>'+profileLinkSummary(id)+'</div><div class="p-sec"><div class="p-lbl">Connexions construites</div><div class="p-val">Détail analytique des relations actuellement reliées à ce profil dans la Carte 2.</div>'+profileLinks(id)+'</div></div>';
+}
+function setMode(next){mode=next;document.body.className='mode-'+next;var bs=document.querySelectorAll('.mode-btn');for(var i=0;i<bs.length;i++)bs[i].classList.toggle('active',bs[i].getAttribute('data-mode')===next);drawAll();}
+var activeProfile=null,activeDiagnostic=false,activeSet={};
+var managerSession={user:'SAMY.EFMH',profiles:[],workforce:0,manualDepartures:null,lastId:0};
+function demoFillLogin(){document.getElementById('loginUser').value='SAMY.EFMH';document.getElementById('loginPass').value='2026';}
+function enterManagerSession(){var u=document.getElementById('loginUser').value||'SAMY.EFMH';managerSession.user=u;document.getElementById('loginOverlay').style.display='none';document.getElementById('sessionUser').textContent='Utilisateur · '+u;document.getElementById('sessionPanel').classList.add('open');setMode('diagnostic');openDiagnostic();showIntro();updateSessionPanel();}
+function toggleSessionPanel(){document.getElementById('sessionPanel').classList.toggle('open');var open=document.getElementById('sessionPanel').classList.contains('open');var b=document.getElementById('sessionToggleBtn');if(b)b.classList.toggle('dock-active',open);}
+function resetManagerSession(){managerSession.profiles=[];managerSession.manualDepartures=null;managerSession.lastId=0;var badge=document.getElementById('sessionBadge');if(badge){badge.textContent='0';badge.classList.remove('visible');}updateSessionPanel();}
+var CODE_NODE={PUSH_SURCHARGE:'codePush',CP_RUPTURE:'codeCP',MID_TEMPORALITÉ:'codeTemporalite',MID_GEN_YZ:'codeGen',MID_TE_SURFACE:'codeTE',MID_CONTAGION:'codeContagion',MID_FOSSÉ_RH:'codeRH'};
+var CODE_PATHS={
+  PUSH_SURCHARGE:['ppm','push1','codePush','gap1','burnout','center'],
+  CP_RUPTURE:['psy','rupture','codeCP','gap5','violation','center'],
+  MID_TEMPORALITÉ:['ppm','gap1','codeTemporalite','center','newth'],
+  MID_GEN_YZ:['ppm','covid','gap2','codeGen','center','newth'],
+  MID_TE_SURFACE:['burnout','gap3','codeTE','center','newth'],
+  MID_CONTAGION:['lmx','diff','gap4','codeContagion','center','newth'],
+  MID_FOSSÉ_RH:['psy','rupture','reward','gap5','codeRH','center','newth']
+};
+function setActiveProfile(id){
+  activeDiagnostic=false;activeProfile=id||null;activeSet={};
+  var p=id&&PROFILES[id];
+  if(p){
+    activeSet[id]=true;activeSet.center=true;activeSet.newth=true;
+    for(var i=0;i<(p.codes||[]).length;i++){
+      var code=p.codes[i],node=CODE_NODE[code],path=CODE_PATHS[code]||[];
+      if(node)activeSet[node]=true;
+      for(var j=0;j<path.length;j++)activeSet[path[j]]=true;
+    }
+  }
+  syncLitNodes();drawAll();
+}
+function syncLitNodes(){
+  var els=document.querySelectorAll('.lit');for(var i=0;i<els.length;i++)els[i].classList.remove('lit');
+  if(!activeProfile&&!activeDiagnostic)return;
+  if(activeProfile){var p=PROFILES[activeProfile];var prof=document.querySelector('[data-profile="'+activeProfile+'"]');if(prof)prof.classList.add('lit');for(var k=0;k<(p.codes||[]).length;k++){var code=p.codes[k];var codeEls=document.querySelectorAll('[data-code="'+code+'"]');for(var m=0;m<codeEls.length;m++)codeEls[m].classList.add('lit');}}
+  if(activeDiagnostic){Object.keys(activeSet).forEach(function(key){var prof=document.querySelector('[data-profile="'+key+'"]');if(prof)prof.classList.add('lit');});Object.keys(CODE_NODE).forEach(function(code){if(activeSet[CODE_NODE[code]]){var els=document.querySelectorAll('[data-code="'+code+'"]');for(var i=0;i<els.length;i++)els[i].classList.add('lit');}});}
+}
+function isHotConn(c){return (activeProfile||activeDiagnostic)&&activeSet[c[0]]&&activeSet[c[1]];}
+var PROFILE_FEATURES={
+  E01:{age:25,gen:'Z',post:'réceptionniste',contract:'CDI',seniority:'moins de 2 ans',education:'BTS hôtellerie',hotel:'chaîne 3 étoiles',signals:'carrière bloquée, recherche de sens, départ avant l’été, contact client quotidien'},
+  E02:{age:31,gen:'Y',post:'réceptionniste',contract:'CDI',seniority:'2-5 ans',education:'Licence',hotel:'urbain',signals:'horaires atypiques, contraintes familiales, équilibre vie privée, fatigue émotionnelle'},
+  E03:{age:38,gen:'Y',post:'femme de chambre',contract:'CDD',seniority:'2-5 ans',education:'formation interne',hotel:'économique',signals:'charge physique, invisibilité du travail, promesses RH non traduites, sous-effectif'},
+  E04:{age:27,gen:'Y',post:'serveur',contract:'saisonnier',seniority:'moins de 2 ans',education:'BTS hôtellerie',hotel:'resort 4 étoiles',signals:'haute saison, sourire forcé, clients agressifs, collègues qui partent'},
+  E05:{age:34,gen:'Y',post:'concierge',contract:'CDI',seniority:'2-5 ans',education:'Licence hôtellerie-tourisme',hotel:'palace',signals:'exigence premium, promesse de développement, service émotionnel intensif, décalage RH'},
+  E06:{age:24,gen:'Z',post:'agent réservation',contract:'CDD',seniority:'départ récent',education:'BTS tourisme',hotel:'groupe hôtelier',signals:'mobilité à un an, attentes de progression, flexibilité, projection de départ'},
+  E07:{age:36,gen:'Y',post:'gouvernante',contract:'CDI',seniority:'départ récent',education:'formation interne',hotel:'hôtel haut de gamme',signals:'départ puis retour, charge d’équipe, contagion, comparaison entre établissements'},
+  E08:{age:39,gen:'Y',post:'chef de réception',contract:'CDI',seniority:'plus de 10 ans',education:'Licence management hôtelier',hotel:'urbain',signals:'management d’équipe, départs visibles, application des politiques RH, tension opérationnelle'},
+  E09:{age:45,gen:'X',post:'directeur hébergement',contract:'CDI',seniority:'plus de 10 ans',education:'Master management hôtelier',hotel:'groupe hôtelier',signals:'pénurie, contraintes groupe, arbitrage RH terrain, turnover équipe'},
+  E10:{age:32,gen:'Y',post:'superviseur F&B',contract:'CDI',seniority:'2-5 ans',education:'BTS hôtellerie-restauration',hotel:'resort 4 étoiles',signals:'paire avec E04, qualité LMX, gestion du service, contagion saisonnière'},
+  E11:{age:42,gen:'X',post:'DRH groupe hôtelier',contract:'CDI',seniority:'plus de 10 ans',education:'Master RH',hotel:'groupe hôtelier',signals:'discours institutionnel RH, politiques groupe, promesses d’intégration, comparaison avec terrain'},
+  E12:{age:29,gen:'Y',post:'chargée recrutement',contract:'CDI',seniority:'2-5 ans',education:'Master RH',hotel:'groupe hôtelier',signals:'promesse d’embauche, onboarding, attentes Y/Z, écart entre recrutement et réalité'},
+  E13:{age:46,gen:'X',post:'consultant RH externe',contract:'externe',seniority:'plus de 10 ans',education:'Master conseil RH',hotel:'multi-établissements',signals:'regard transversal, comparaison inter-établissements, diagnostic RH, lacunes multiples'},
+  E14:{age:23,gen:'Z',post:'ex-employé réception',contract:'CDD',seniority:'départ récent',education:'BTS hôtellerie',hotel:'urbain',signals:'départ effectif, violation du contrat, travail émotionnel, recherche de sens, court terme'},
+  E15:{age:41,gen:'X',post:'réceptionniste senior',contract:'CDI',seniority:'plus de 10 ans',education:'formation interne',hotel:'même établissement',signals:'ancrage, engagement affectif, stabilité, faible intention de départ, mémoire organisationnelle'},
+  E16:{age:30,gen:'Y',post:'night auditor',contract:'CDI',seniority:'2-5 ans',education:'BTS hôtellerie',hotel:'urbain',signals:'isolement de nuit, charge émotionnelle silencieuse, incidents clients, contagion indirecte'}
+};
+function inferGen(age){age=parseInt(age,10);if(!age)return '';if(age<=29)return 'Z';if(age<=45)return 'Y';return 'X';}
+function genDistance(a,b){var order={Z:0,Y:1,X:2};if(!a||!b||order[a]===undefined||order[b]===undefined)return 0;return Math.abs(order[a]-order[b]);}
+function normTxt(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function includesAny(text,arr){for(var i=0;i<arr.length;i++){if(text.indexOf(normTxt(arr[i]))>-1)return true;}return false;}
+function detectDiagnosticCodes(input){var t=normTxt([input.post,input.contract,input.seniority,input.hotel,input.text].join(' '));var codes=[];function add(c){if(codes.indexOf(c)<0)codes.push(c);}var age=parseInt(input.age,10)||0;var hasGenSignals=includesAny(t,['sens','flexibilite','valeurs','authenticite','equilibre','generation','gen z','gen y','jeunes','nouvelle generation']);if(includesAny(t,['trop','deborde','sous-effectif','sous effectif','travail de six','charge','haute saison','impossible de tenir']))add('PUSH_SURCHARGE');if(includesAny(t,['promesse','formation promise','on m avait dit','finalement non','decu','valeurs affichees','charte','rien ne change']))add('CP_RUPTURE');if(includesAny(t,['sourire','client m insulte','client agressif','faire semblant','masque','rester poli','avaler']))add('MID_TE_SURFACE');if(includesAny(t,['collegues partis','depart en cascade','tout le monde part','plusieurs collegues','equipe part','turnover equipe']))add('MID_CONTAGION');if(input.gen==='Z'||(input.gen==='Y'&&age&&age<=35)||hasGenSignals)add('MID_GEN_YZ');if(includesAny(t,['avant l ete','dans six mois','apres la saison','je pars','partir bientot','depart recent','court terme','saisonnier']))add('MID_TEMPORALITÉ');if(includesAny(t,['rh','discours rh','livret accueil','politique groupe','gpec','onboarding','terrain','promesses rh']))add('MID_FOSSÉ_RH');return codes;}
+function profileSimilarity(input,codes,id){var f=PROFILE_FEATURES[id],p=PROFILES[id],score=0,reasons=[];if(!f||!p)return {id:id,score:0,reasons:[]};var age=parseInt(input.age,10)||0;if(input.gen&&f.gen===input.gen){score+=26;reasons.push('génération '+input.gen);}else if(input.gen&&f.gen!==input.gen){var gd=genDistance(input.gen,f.gen);score-=gd>=2?36:22;reasons.push('génération différente: '+f.gen);}if(age){var diff=Math.abs(age-f.age);if(diff<=3){score+=20;reasons.push('âge très proche');}else if(diff<=7){score+=12;reasons.push('âge proche');}else if(diff<=12){score+=4;reasons.push('âge acceptable');}else{score-=14;reasons.push('âge éloigné');}}var post=normTxt(input.post),fpost=normTxt(f.post);if(post&&((fpost.indexOf(post)>-1)||(post.indexOf(fpost)>-1)||post.split(' ').some(function(w){return w.length>3&&fpost.indexOf(w)>-1;}))){score+=20;reasons.push('poste proche');}['contract','seniority','education','hotel'].forEach(function(k){if(input[k]&&normTxt(input[k])===normTxt(f[k])){score+=9;reasons.push(k);}});var shared=(p.codes||[]).filter(function(c){return codes.indexOf(c)>-1;});score+=shared.length*10;if(shared.length)reasons.push('codes communs: '+shared.join(', '));return {id:id,score:Math.max(0,Math.min(100,score)),reasons:reasons};}
+function openDiagnostic(){document.getElementById('diag').classList.add('open');var b=document.getElementById('diagToggleBtn');if(b)b.classList.add('dock-active');}
+function closeDiagnostic(){document.getElementById('diag').classList.remove('open');var b=document.getElementById('diagToggleBtn');if(b)b.classList.remove('dock-active');}
+function profileLinkSummaryFromCodes(label,codes){var html='<div class="link-list">';for(var i=0;i<codes.length;i++){var c=CODEBOOK[codes[i]];if(!c)continue;html+='<div class="link-item"><div class="li-code">'+esc(codes[i])+'<br>'+esc(c.gap)+'</div><div class="li-map">'+esc(label)+' → '+esc(codes[i])+' → '+esc(c.gap)+' → '+esc(c.origin)+' → '+esc(c.mediators)+' → Intention de départ</div></div>';}return html+'</div>';}
+function diagnosticPanelHtml(codes,matches,input){var top=matches.slice(0,3).map(function(m){return m.id+' ('+m.score+'%)';}).join(' · ');var statusLabel=input.status==='parti'?'Départ effectif':(input.status==='actif'?'Toujours en poste':'Risque / intention de départ');var html='<div class="p-grid"><div class="p-sec"><div class="p-lbl">Diagnostic généré</div><div class="p-val">Le système compare le profil saisi aux cas E01-E16, détecte les codes probables et ajoute l’observation au registre de session manager.</div></div>';html+='<div class="p-sec"><div class="p-lbl">Profil saisi</div><div class="p-val"><strong>Âge :</strong> '+esc(input.age||'non précisé')+' · <strong>Génération :</strong> '+esc(input.gen||'auto')+'<br><strong>Poste :</strong> '+esc(input.post||'non précisé')+'<br><strong>Contrat :</strong> '+esc(input.contract||'non précisé')+' · <strong>Statut :</strong> '+esc(statusLabel)+'<br><strong>Effectif moyen :</strong> '+esc(input.workforce||'non précisé')+' · <strong>Départs période :</strong> '+esc(input.departures||'auto session')+'</div></div>';html+='<div class="p-sec"><div class="p-lbl">Codes détectés</div><div class="p-tags">'+tags(codes)+'</div></div>';html+='<div class="p-sec"><div class="p-lbl">Profils similaires</div><div class="p-val">'+esc(top||'Aucun profil dominant')+'</div></div>';html+='<div class="p-sec"><div class="p-lbl">Liens activés sur la carte</div>'+profileLinkSummaryFromCodes('Nouveau profil',codes)+'</div>';html+='<div class="p-sec"><div class="p-lbl">Logique contributive</div><div class="p-val">Ce nouveau profil est conservé comme observation de session. Plus le manager ajoute de cas, plus le registre permet de calculer le taux de rotation observé et de repérer les patterns de risque récurrents.</div></div>';html+='<div class="p-sec"><div class="p-lbl">Lecture managériale</div><div class="p-val">Les chemins allumés indiquent les hypothèses à vérifier : codes activés, lacunes associées, médiateurs et convergence vers l’intention de départ. Ce diagnostic reste un outil d’aide à l’interprétation, à compléter par un entretien réel.</div></div></div>';return html;}
+function setActiveDiagnostic(codes,profiles){activeProfile=null;activeDiagnostic=true;activeSet={center:true,newth:true};for(var i=0;i<codes.length;i++){var code=codes[i],node=CODE_NODE[code],path=CODE_PATHS[code]||[];if(node)activeSet[node]=true;for(var j=0;j<path.length;j++)activeSet[path[j]]=true;}for(var k=0;k<(profiles||[]).length;k++)activeSet[profiles[k]]=true;syncLitNodes();drawAll();}
+function setDiagValue(id,val){var el=document.getElementById(id);if(!el)return;el.value=val;}
+function appendDiagText(txt){var el=document.getElementById('dText');if(!el)return;el.value=(el.value?el.value+'; ':'')+txt;}
+function sessionStatusLabel(s){return s==='parti'?'Départ effectif':(s==='actif'?'Toujours en poste':'Risque / intention');}
+function turnoverStats(){var total=managerSession.profiles.length;var departed=managerSession.profiles.filter(function(p){return p.input.status==='parti';}).length;var risk=managerSession.profiles.filter(function(p){return p.input.status==='risque'||p.codes.indexOf('MID_TEMPORALITÉ')>-1||p.codes.indexOf('CP_RUPTURE')>-1;}).length;var workforce=parseInt(managerSession.workforce,10)||0;var manual=managerSession.manualDepartures;var departures=(manual!==null&&manual!=='')?parseInt(manual,10):departed;var rate=workforce?((departures/workforce)*100):0;return {total:total,departed:departed,risk:risk,workforce:workforce,departures:departures,rate:rate};}
+function updateSessionPanel(){var s=turnoverStats();document.getElementById('sessionCount').textContent=s.total;document.getElementById('sessionDepartures').textContent=s.departed;document.getElementById('sessionRisk').textContent=s.risk;document.getElementById('turnoverRate').textContent=s.workforce?s.rate.toFixed(1)+'%':'0%';document.getElementById('turnoverCaption').textContent=s.workforce?('Calcul RH\u202f: '+s.departures+' d\xe9part(s) / '+s.workforce+' employ\xe9s moyens. Risque MIDDTH\u202f: '+s.risk+' cas sur '+s.total+' profil(s).'):'Ajoute l\u2019effectif moyen de l\u2019h\xf4tel pour calculer le taux de rotation.';var badge=document.getElementById('sessionBadge');if(badge){badge.textContent=s.total;badge.classList.toggle('visible',s.total>0);}var list=document.getElementById('sessionList');if(!managerSession.profiles.length){list.innerHTML='<div class="turnover-caption">Aucun profil saisi pour le moment. Chaque analyse ajout\xe9e ici devient une observation exploitable.</div>';return;}list.innerHTML=managerSession.profiles.slice().reverse().map(function(item){var top=item.matches[0];var sc=item.input.status==='parti'?'rgba(244,63,94,.84)':(item.input.status==='actif'?'rgba(34,197,94,.78)':'rgba(232,184,75,.84)');return '<div class="session-item"><div class="session-item-head"><span>'+esc(item.id)+' \xb7 '+esc(item.input.post||'profil')+'</span><span style="color:'+sc+'">'+esc(sessionStatusLabel(item.input.status))+'</span></div><div class="session-item-body">'+esc(item.input.age||'?')+' ans \xb7 '+esc(item.input.gen||'?')+' \xb7 '+esc(item.input.contract||'contrat ?')+'<br>Codes\u202f: '+esc(item.codes.join(', '))+'<br>Match\u202f: '+esc(top?top.id+' \u2014 '+top.score+'%':'aucun')+'</div></div>';}).join('');}
+function saveSessionProfile(input,codes,matches){managerSession.lastId+=1;managerSession.workforce=parseInt(input.workforce,10)||managerSession.workforce;if(input.departures!==''&&input.departures!==null&&input.departures!==undefined)managerSession.manualDepartures=input.departures;managerSession.profiles.push({id:'N'+String(managerSession.lastId).padStart(2,'0'),input:input,codes:codes.slice(),matches:matches.slice(0,3)});document.getElementById('sessionPanel').classList.add('open');var tb=document.getElementById('sessionToggleBtn');if(tb)tb.classList.add('dock-active');updateSessionPanel();}
+function runDiagnostic(){var input={age:document.getElementById('dAge').value,gen:document.getElementById('dGen').value,post:document.getElementById('dPost').value,contract:document.getElementById('dContract').value,seniority:document.getElementById('dSeniority').value,education:document.getElementById('dEdu').value,hotel:document.getElementById('dHotel').value,status:document.getElementById('dStatus').value||'risque',workforce:document.getElementById('dWorkforce').value,departures:document.getElementById('dDepartures').value,text:document.getElementById('dText').value};if(!input.gen)input.gen=inferGen(input.age);var codes=detectDiagnosticCodes(input);if(!codes.length)codes=['MID_TEMPORALITÉ'];var matches=Object.keys(PROFILES).map(function(id){return profileSimilarity(input,codes,id);}).sort(function(a,b){return b.score-a.score;});saveSessionProfile(input,codes,matches);var top=matches.slice(0,3).map(function(m){return m.id;});setMode('diagnostic');setActiveDiagnostic(codes,top);var stats=turnoverStats();var out='<div class="diag-eye">Codes détectés</div><div class="p-tags">'+tags(codes)+'</div><div class="diag-eye" style="margin-top:10px">Profils les plus proches</div>';for(var i=0;i<3;i++){var m=matches[i],p=PROFILES[m.id];out+='<div class="match-row"><div class="match-head"><span>'+esc(m.id)+' · '+esc(p.role)+'</span><span>'+m.score+'%</span></div><div class="match-body">'+esc(m.reasons.join(' · ')||'similarité faible')+'</div></div>';}out+='<div class="turnover-box"><div class="turnover-formula">Taux de rotation session</div><div class="turnover-rate">'+(stats.workforce?stats.rate.toFixed(1)+'%':'Effectif ?')+'</div><div class="turnover-caption">'+esc(stats.workforce?(stats.departures+' départ(s) / '+stats.workforce+' employés moyens'):'Renseigne l’effectif moyen pour calculer le taux.')+'</div></div>';document.getElementById('diagResult').innerHTML=out;document.getElementById('diagResult').classList.add('open');document.getElementById('peye').textContent='Diagnostic Manager · MIDDTH';document.getElementById('peye').style.color='var(--gold)';document.getElementById('ptit').textContent='Nouveau profil · Matching diagnostique';document.getElementById('psrc').textContent='MIDDTH Diagnostic Matching System';document.getElementById('pbody').innerHTML=diagnosticPanelHtml(codes,matches,input);ptbar.style.background='var(--gold)';panel.classList.add('open');}
+function clearDiagnostic(){['dAge','dPost','dText','dWorkforce','dDepartures'].forEach(function(id){document.getElementById(id).value='';});['dGen','dContract','dSeniority','dEdu','dHotel','dStatus'].forEach(function(id){document.getElementById(id).selectedIndex=0;});document.getElementById('diagResult').classList.remove('open');setActiveProfile(null);}
+var arena=document.getElementById('arena'),stage=document.getElementById('stage'),
+    cvs=document.getElementById('cvs'),ctx=cvs.getContext('2d');
+var sc=0.40,tx=-150,ty=-120,drag=false,lx=0,ly=0,aNode=null;
+
+function applyT(){
+  stage.style.transform='translate('+Math.round(tx)+'px,'+Math.round(ty)+'px) scale('+sc+')';
+  document.getElementById('zpct').textContent=Math.round(sc*100)+'%';
+}
+applyT();
+
+arena.addEventListener('mousedown',function(e){
+  if(e.target.classList.contains('n'))return;
+  drag=true;lx=e.clientX;ly=e.clientY;arena.classList.add('drag');
+});
+window.addEventListener('mouseup',function(){drag=false;arena.classList.remove('drag');});
+window.addEventListener('mousemove',function(e){
+  if(!drag)return;
+  tx+=e.clientX-lx;ty+=e.clientY-ly;lx=e.clientX;ly=e.clientY;
+  applyT();drawAll();
+});
+arena.addEventListener('wheel',function(e){
+  e.preventDefault();
+  var f=e.deltaY<0?1.09:0.92;
+  var r=arena.getBoundingClientRect(),mx=e.clientX-r.left,my=e.clientY-r.top;
+  tx=mx-(mx-tx)*f;ty=my-(my-ty)*f;
+  sc=Math.max(0.12,Math.min(2.5,sc*f));
+  applyT();drawAll();
+},{passive:false});
+function doZoom(d){
+  var f=1+d,cx=arena.clientWidth/2,cy=arena.clientHeight/2;
+  tx=cx-(cx-tx)*f;ty=cy-(cy-ty)*f;
+  sc=Math.max(0.12,Math.min(2.5,sc*f));applyT();drawAll();
+}
+function resetView(){sc=0.40;tx=-150;ty=-120;applyT();drawAll();}
+
+cvs.width=4000;cvs.height=2800;
+
+var N={
+  center:[1537,1094],
+  ppm:[297,847],push1:[96,570],push2:[96,708],push3:[96,852],push4:[96,998],
+  pull1:[366,566],pull2:[366,686],pull3:[366,806],
+  mooring:[254,1174],covid:[294,1346],insec:[132,1423],
+  lmx:[1299,397],tleader:[1052,226],lmxq:[1208,162],lmxusa:[1487,194],
+  diff:[1254,246],vdl:[1082,441],pos:[948,845],
+  psy:[1999,781],rupture:[2138,589],violation:[1807,571],
+  recipro:[2268,823],justice:[2013,997],
+  reward:[849,1641],emo:[637,1529],mat:[637,1709],sat:[1023,1529],burnout:[1023,1709],
+  engage:[1611,1523],norm:[1405,1387],ident:[1825,1387],
+  gap1:[2428,586],gap2:[2628,844],gap3:[2424,1140],gap4:[2630,1404],gap5:[2358,1682],
+  codePush:[596,527],codeCP:[2162,665],codeTemporalite:[2584,665],codeGen:[2768,925],codeTE:[2578,1229],codeContagion:[2784,1490],codeRH:[2500,1773],
+  E01:[2269,1189],E02:[2341,1239],E03:[2411,1307],E04:[2493,1253],E05:[2569,1329],E06:[2659,1219],E07:[2747,1371],E08:[2833,1451],E09:[2921,1551],E10:[2705,1069],E11:[2781,905],E12:[2659,745],E13:[2499,611],E14:[2281,1397],E15:[2263,1735],E16:[2443,1489],
+  newth:[2990,1072]
+};
+
+var CONN=[
+  ['ppm','push1','#e05c2a',1.6,0,.5],['ppm','push2','#e05c2a',1.6,0,.5],
+  ['ppm','push3','#e05c2a',1.6,0,.5],['ppm','push4','#e05c2a',1.6,0,.5],
+  ['ppm','pull1','#e05c2a',1.2,1,.42],['ppm','pull2','#e05c2a',1.2,1,.42],
+  ['ppm','pull3','#e05c2a',1.2,1,.42],['ppm','mooring','#e05c2a',1.4,0,.48],
+  ['push1','center','#e05c2a',2,0,.42],['push2','center','#e05c2a',2,0,.42],
+  ['push3','center','#e05c2a',2,0,.42],['push4','center','#e05c2a',2,0,.42],
+  ['pull2','center','#e05c2a',1.3,1,.32],['pull3','center','#e05c2a',1.3,1,.32],
+  ['mooring','push4','#e05c2a',1.3,1,.48],['mooring','center','#e05c2a',1,1,.2],
+  ['covid','insec','#e05c2a',1.2,0,.42],['insec','burnout','#e05c2a',1.4,1,.38],
+  ['insec','center','#e05c2a',1,1,.22],['covid','ppm','#e05c2a',1.3,1,.35],
+  ['tleader','lmxq','#2ab8e0',1.5,0,.52],['tleader','lmx','#2ab8e0',1.9,0,.52],
+  ['vdl','lmx','#2ab8e0',1.2,0,.42],['lmx','lmxq','#2ab8e0',2,0,.58],
+  ['lmx','diff','#2ab8e0',1.2,1,.42],['lmx','lmxusa','#2ab8e0',1.2,0,.42],
+  ['lmx','pos','#2ab8e0',1.2,1,.38],
+  ['lmxq','rupture','#2ab8e0',1.6,0,.48],['lmxq','psy','#2ab8e0',1.4,0,.38],
+  ['lmx','psy','#2ab8e0',1.6,0,.36],
+  ['lmxq','center','#2ab8e0',2,0,.46],['lmx','center','#2ab8e0',1.6,0,.36],
+  ['pos','center','#2ab8e0',1.2,1,.3],
+  ['psy','rupture','#a855f7',2,0,.58],['psy','violation','#a855f7',1.4,0,.46],
+  ['psy','recipro','#a855f7',1.2,1,.38],['rupture','violation','#a855f7',1,0,.36],
+  ['psy','justice','#a855f7',1.2,0,.4],
+  ['rupture','center','#a855f7',2,0,.5],['psy','center','#a855f7',1.4,0,.33],
+  ['justice','center','#a855f7',1.1,1,.26],
+  ['reward','emo','#22c55e',1.5,0,.52],['reward','mat','#22c55e',1.5,0,.52],
+  ['reward','sat','#22c55e',1.5,0,.52],['reward','burnout','#22c55e',1.5,0,.52],
+  ['emo','sat','#22c55e',1.2,0,.44],['emo','burnout','#22c55e',1.2,0,.44],
+  ['mat','sat','#22c55e',1.2,0,.44],['mat','burnout','#22c55e',1.2,0,.44],
+  ['sat','engage','#22c55e',1.8,0,.52],['sat','center','#22c55e',2,0,.46],
+  ['burnout','engage','#22c55e',1.4,1,.44],['burnout','center','#f43f5e',2,0,.44],
+  ['engage','center','#f59e0b',2.4,0,.58],['engage','norm','#f59e0b',1.2,0,.36],
+  ['engage','ident','#f59e0b',1.2,0,.36],
+  ['norm','center','#f59e0b',1,1,.24],['ident','center','#f59e0b',1,1,.24],
+  ['lmxq','sat','#6bb8d0',1.4,1,.38],['lmxq','engage','#6bb8d0',1.8,1,.44],
+  ['lmxq','burnout','#6bb8d0',1.2,1,.33],
+  ['rupture','burnout','#a855f7',1.4,1,.38],
+  ['ppm','engage','#e05c2a',1,1,.24],['tleader','reward','#2ab8e0',1,1,.26],
+  ['pos','engage','#2ab8e0',1,1,.26],
+  ['lmx','gap1','#f43f5e',1,1,.24],['ppm','gap1','#f43f5e',1,1,.24],
+  ['covid','gap2','#f43f5e',1,1,.2],['burnout','gap3','#f43f5e',1,1,.28],
+  ['diff','gap4','#f43f5e',1,1,.26],['reward','gap5','#f43f5e',1,1,.2],
+  ['gap1','newth','#f43f5e',1.6,1,.55],['gap2','newth','#f43f5e',1.6,1,.55],
+  ['gap3','newth','#f43f5e',1.6,1,.55],['gap4','newth','#f43f5e',1.6,1,.55],
+  ['gap5','newth','#f43f5e',1.6,1,.55],
+  ['push1','codePush','#e8b84b',.9,1,.35],['codePush','E01','#e8b84b',.7,1,.18],['codePush','E03','#e8b84b',.7,1,.18],['rupture','codeCP','#e8b84b',.9,1,.35],['codeCP','E11','#e8b84b',.7,1,.18],['codeCP','E14','#e8b84b',.7,1,.18],
+  ['gap1','codeTemporalite','#e8b84b',1,1,.42],['gap2','codeGen','#e8b84b',1,1,.42],
+  ['gap3','codeTE','#e8b84b',1,1,.50],['gap4','codeContagion','#e8b84b',1,1,.50],['gap5','codeRH','#e8b84b',1,1,.42],
+  ['codeTE','E04','#e8b84b',.8,1,.22],['codeTE','E07','#e8b84b',.8,1,.20],['codeTE','E16','#e8b84b',.8,1,.20],['codeContagion','E03','#e8b84b',.8,1,.20],['codeContagion','E11','#e8b84b',.8,1,.20],['codeContagion','E14','#e8b84b',.8,1,.20],['codeGen','E02','#e8b84b',.8,1,.20],['codeGen','E09','#e8b84b',.8,1,.20],['codeTemporalite','E12','#e8b84b',.8,1,.20],['codeRH','E01','#e8b84b',.8,1,.20],['codeRH','E15','#e8b84b',.8,1,.20],['E04','burnout','#f43f5e',.7,1,.16],['E11','center','#f43f5e',.7,1,.16],['E15','reward','#e8b84b',.7,1,.16],  ['codeTemporalite','E01','#e8b84b',.8,1,.20],['codeTemporalite','E02','#e8b84b',.8,1,.20],['codeTemporalite','E03','#e8b84b',.8,1,.20],['codeTemporalite','E05','#e8b84b',.8,1,.20],['codeTemporalite','E06','#e8b84b',.8,1,.20],['codeTemporalite','E07','#e8b84b',.8,1,.20],['codeTemporalite','E14','#e8b84b',.8,1,.20],['codeTemporalite','E15','#e8b84b',.8,1,.20],
+  ['codeGen','E01','#e8b84b',.8,1,.20],['codeGen','E02','#e8b84b',.8,1,.20],['codeGen','E04','#e8b84b',.8,1,.20],['codeGen','E06','#e8b84b',.8,1,.20],['codeGen','E10','#e8b84b',.8,1,.20],['codeGen','E11','#e8b84b',.8,1,.20],['codeGen','E12','#e8b84b',.8,1,.20],['codeGen','E14','#e8b84b',.8,1,.20],
+  ['codeTE','E01','#e8b84b',.8,1,.20],['codeTE','E02','#e8b84b',.8,1,.20],['codeTE','E04','#e8b84b',.8,1,.22],['codeTE','E10','#e8b84b',.8,1,.20],['codeTE','E14','#e8b84b',.8,1,.20],['codeTE','E16','#e8b84b',.8,1,.22],
+  ['codeContagion','E04','#e8b84b',.8,1,.20],['codeContagion','E07','#e8b84b',.8,1,.22],['codeContagion','E08','#e8b84b',.8,1,.20],['codeContagion','E10','#e8b84b',.8,1,.20],['codeContagion','E13','#e8b84b',.8,1,.20],['codeContagion','E16','#e8b84b',.8,1,.22],
+  ['codeRH','E03','#e8b84b',.8,1,.20],['codeRH','E05','#e8b84b',.8,1,.20],['codeRH','E08','#e8b84b',.8,1,.20],['codeRH','E09','#e8b84b',.8,1,.20],['codeRH','E11','#e8b84b',.8,1,.20],['codeRH','E12','#e8b84b',.8,1,.20],['codeRH','E13','#e8b84b',.8,1,.20],['codeRH','E15','#e8b84b',.8,1,.20],  ['ppm','newth','#e05c2a',1.1,1,.15],['lmx','newth','#2ab8e0',1.1,1,.15],
+  ['psy','newth','#a855f7',1.1,1,.15],['reward','newth','#22c55e',1.1,1,.15],
+  ['engage','newth','#f59e0b',1.1,1,.15]
+];
+
+var _drawRaf=null;
+function drawAll(){
+  if(_drawRaf)cancelAnimationFrame(_drawRaf);
+  _drawRaf=requestAnimationFrame(function(){
+  ctx.clearRect(0,0,4000,2800);
+  var fade=(mode==='theorique'?0:(mode==='codebook'?.95:(mode==='profils'?.85:.7)));
+  for(var i=0;i<CONN.length;i++){
+    var c=CONN[i];
+    if(!N[c[0]]||!N[c[1]])continue;
+    var a=N[c[0]],b=N[c[1]];
+    var hot=isHotConn(c);ctx.save();ctx.globalAlpha=hot?.95:c[5];if(!hot&&(c[0].indexOf('code')===0||c[1].indexOf('E')===0||c[0].indexOf('E')===0)){ctx.globalAlpha*=fade;}ctx.strokeStyle=hot?'#ffe2a3':c[2];ctx.lineWidth=hot?Math.max(2.4,c[3]*1.9):c[3];if(hot){ctx.shadowColor='rgba(232,184,75,.75)';ctx.shadowBlur=18;}
+    ctx.lineCap='round';ctx.setLineDash(c[4]?[6,9]:[]);
+    var dx=b[0]-a[0],dy=b[1]-a[1],bend=0.13;
+    ctx.beginPath();ctx.moveTo(a[0],a[1]);
+    ctx.bezierCurveTo(a[0]+dx*.38+dy*bend,a[1]+dy*.38-dx*bend,
+      a[0]+dx*.62-dy*bend,a[1]+dy*.62+dx*bend,b[0],b[1]);
+    ctx.stroke();ctx.restore();
+  }
+  });
+}
+drawAll();
+
+var panel=document.getElementById('panel'),ptbar=document.getElementById('ptbar');
+function openPanel(el){
+  var col=el.getAttribute('data-col')||'#e8b84b';
+  var pc=document.querySelector('.pc');
+  var doUpdate=function(){
+    document.getElementById('peye').textContent=el.getAttribute('data-eye')||'';
+    document.getElementById('peye').style.color=col;
+    var code=el.getAttribute('data-code');
+    var profile=el.getAttribute('data-profile');
+    document.getElementById('ptit').textContent=el.getAttribute('data-title')||(code&&CODEBOOK[code]?code:(profile&&PROFILES[profile]?profile+' — '+PROFILES[profile].role:''));
+    document.getElementById('psrc').textContent=el.getAttribute('data-src')||'';
+    var base=esc(el.getAttribute('data-body')||'');
+    if(code&&CODEBOOK[code]){base=codePanel(code);}
+    else if(profile&&PROFILES[profile]){base=profilePanel(profile);}
+    document.getElementById('pbody').innerHTML=base;
+    ptbar.style.background=col;
+    pc.classList.remove('fading');
+    pc.style.opacity='1';
+    panel.scrollTop=0;
+  };
+  if(panel.classList.contains('open')){
+    pc.classList.add('fading');
+    setTimeout(doUpdate,180);
+  } else {
+    doUpdate();
+    panel.classList.add('open');
+  }
+}
+function closePanel(){
+  var pc=document.querySelector('.pc');
+  pc.classList.add('fading');
+  setTimeout(function(){panel.classList.remove('open');pc.classList.remove('fading');},160);
+}
+function showIntro(){
+  var col='var(--gold)';
+  var pc=document.querySelector('.pc');
+  var doUpdate=function(){
+    document.getElementById('peye').textContent='Introduction au Modèle';
+    document.getElementById('peye').style.color=col;
+    document.getElementById('ptit').textContent='Cartographie des Déterminants du Turnover';
+    document.getElementById('psrc').textContent='Mémoire · Samy Mohamed Ambes';
+    document.getElementById('pbody').textContent='Cette Carte 2 correspond au troisième outil méthodologique du Chapitre III : elle fait converger la cartographie neurale, le codebook synergisé et la matrice des profils E01-E16. Elle montre comment les cinq lacunes deviennent des dimensions opérationnelles du MIDDTH, comment chaque code peut être reconnu dans un verbatim, un profil et une situation hôtelière concrète, et comment le modèle reste ouvert aux contributions de chercheurs et de managers.';
+    ptbar.style.background='var(--gold)';
+    pc.classList.remove('fading');
+    pc.style.opacity='1';
+    panel.scrollTop=0;
+  };
+  if(panel.classList.contains('open')){
+    pc.classList.add('fading');
+    setTimeout(doUpdate,180);
+  } else {
+    doUpdate();
+    panel.classList.add('open');
+  }
+}
+
+setMode('theorique');
+var tip=document.getElementById('tip'),nodes=document.querySelectorAll('.n,.code,.prof');
+for(var i=0;i<nodes.length;i++){(function(el){
+  el.addEventListener('mouseenter',function(){
+    var col=el.getAttribute('data-col')||'#e8b84b';
+    var code=el.getAttribute('data-code'),profile=el.getAttribute('data-profile');
+    document.getElementById('tsrc').textContent=el.getAttribute('data-eye')||(code?'Codebook MIDDTH':(profile?'Profil terrain':''));
+    document.getElementById('tsrc').style.color=col;
+    document.getElementById('tname').textContent=el.getAttribute('data-title')||(code&&CODEBOOK[code]?code+' · '+CODEBOOK[code].gap:(profile&&PROFILES[profile]?profile+' · '+PROFILES[profile].role:''));
+    tip.style.opacity='1';tip.style.visibility='visible';
+  });
+  el.addEventListener('mousemove',function(e){
+    var x=e.clientX+18,y=e.clientY-14;
+    if(x+270>window.innerWidth)x=e.clientX-285;
+    if(y+130>window.innerHeight)y=e.clientY-145;
+    tip.style.left=x+'px';tip.style.top=y+'px';
+  });
+  el.addEventListener('mouseleave',function(){tip.style.opacity='0';tip.style.visibility='hidden';});
+  el.addEventListener('click',function(){
+    tip.style.opacity='0';tip.style.visibility='hidden';
+    if(aNode)aNode.classList.remove('active');
+    aNode=el;el.classList.add('active');setActiveProfile(el.getAttribute('data-profile')||null);openPanel(el);
+  });
+})(nodes[i]);}
+
+arena.addEventListener('click',function(e){
+  if(!e.target.classList.contains('n')&&!e.target.classList.contains('code')&&!e.target.classList.contains('prof')){
+    closePanel();
+    if(aNode){aNode.classList.remove('active');aNode=null;}setActiveProfile(null);
+  }
+});
+</script>
+</body>
+</html>
+
+
+
+
+
